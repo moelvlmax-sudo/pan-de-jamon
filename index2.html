@@ -1,0 +1,6386 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1ebdc">
+  <meta name="description" content="Pan de jamón venezolano hecho a mano para reunir a la gente. Masa con paciencia, relleno generoso y mesa compartida.">
+  <title>Nombre de marca — El pan que arma la reunión</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f1ebdc;
+      --paper-deep: #e5ddcb;
+      --ink: #191816;
+      --muted: #5e594f;
+      --wine: #f04e19;
+      --wine-dark: #171715;
+      --gold: #d7f44a;
+      --sage: #254c38;
+      --line: rgba(25, 24, 22, .2);
+      --serif: "Anton", Impact, sans-serif;
+      --sans: "Space Grotesk", Arial, sans-serif;
+      --content: 1320px;
+      --ease: cubic-bezier(.2, .75, .25, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 92px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.is-locked {
+      overflow: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--wine);
+      color: white;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 20;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      transform: translateY(-160%);
+      border-radius: 4px;
+      background: var(--ink);
+      color: white;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .announcement {
+      display: flex;
+      min-height: 34px;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      background: var(--wine);
+      color: #fffaf3;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      border-bottom: 1px solid rgba(41, 35, 31, .08);
+      background: rgba(245, 240, 231, .94);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav-shell {
+      display: flex;
+      width: min(var(--content), calc(100% - 64px));
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--wine);
+      border-radius: 50%;
+      color: var(--wine);
+    }
+
+    .brand-mark svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -.03em;
+    }
+
+    .brand-name small {
+      display: block;
+      margin-top: -3px;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 42px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: #554b43;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .nav-links a::after {
+      position: absolute;
+      right: 0;
+      bottom: -6px;
+      left: 0;
+      height: 1px;
+      transform: scaleX(0);
+      transform-origin: left;
+      background: var(--wine);
+      content: "";
+      transition: transform .25s var(--ease);
+    }
+
+    .nav-links a:hover {
+      color: var(--wine);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-order,
+    .button {
+      display: inline-flex;
+      min-height: 45px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border: 1px solid var(--wine);
+      border-radius: 2px;
+      background: var(--wine);
+      color: #fffaf3;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .nav-order:hover,
+    .button:hover {
+      transform: translateY(-2px);
+      background: var(--wine-dark);
+    }
+
+    .button--outline {
+      background: transparent;
+      color: var(--wine);
+    }
+
+    .button--outline:hover {
+      background: var(--wine);
+      color: white;
+    }
+
+    .button svg,
+    .nav-order svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-toggle svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      position: absolute;
+      top: 30px;
+      left: -180px;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(197, 141, 80, .16);
+      border-radius: 50%;
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      width: min(var(--content), calc(100% - 64px));
+      min-height: min(690px, calc(100svh - 112px));
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: clamp(36px, 7vw, 100px);
+      margin: 0 auto;
+      padding: 72px 0 84px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      padding: 15px 0 30px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 21px;
+      color: var(--wine);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 26px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+    }
+
+    h1 {
+      max-width: 590px;
+      margin-bottom: 23px;
+      font-size: clamp(52px, 6.7vw, 88px);
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+
+    h1 em,
+    .section-heading em {
+      color: var(--wine);
+      font-weight: 400;
+    }
+
+    .hero-description {
+      max-width: 420px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .hero-note {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 44px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .hero-note-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid rgba(118, 107, 97, .35);
+      border-radius: 50%;
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 16px;
+    }
+
+    .hero-note strong {
+      display: block;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 480px;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0 4% 0 8%;
+      overflow: hidden;
+      border-radius: 48% 48% 2px 2px;
+      background: #d7c6ad;
+    }
+
+    .hero-photo::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(42, 27, 21, .02) 40%, rgba(42, 27, 21, .38) 100%);
+      content: "";
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 50%;
+    }
+
+    .photo-caption {
+      position: absolute;
+      z-index: 1;
+      right: 30px;
+      bottom: 26px;
+      left: 30px;
+      color: white;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+    }
+
+    .photo-caption span {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--sans);
+      font-size: 9px;
+      font-style: normal;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .round-stamp {
+      position: absolute;
+      z-index: 2;
+      top: 53px;
+      right: -3px;
+      display: grid;
+      width: 110px;
+      height: 110px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--wine);
+      color: white;
+      text-align: center;
+      transform: rotate(9deg);
+    }
+
+    .round-stamp span {
+      max-width: 75px;
+      font-family: var(--serif);
+      font-size: 16px;
+      line-height: 1.25;
+    }
+
+    .round-stamp small {
+      display: block;
+      margin-top: 4px;
+      font-family: var(--sans);
+      font-size: 7px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .hero-index {
+      position: absolute;
+      right: 0;
+      bottom: 11px;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .14em;
+      writing-mode: vertical-rl;
+    }
+
+    .ticker {
+      overflow: hidden;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: #eee7dc;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      align-items: center;
+      gap: 30px;
+      padding: 17px 0;
+      animation: ticker 35s linear infinite;
+    }
+
+    .ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 30px;
+      color: #554b43;
+      font-family: var(--serif);
+      font-size: 15px;
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    .ticker-item::after {
+      color: var(--gold);
+      content: "✳";
+      font-family: var(--sans);
+      font-size: 13px;
+      font-style: normal;
+    }
+
+    @keyframes ticker {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .section {
+      padding: 112px 0;
+    }
+
+    .container {
+      width: min(var(--content), calc(100% - 64px));
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      max-width: 700px;
+      margin: 0 auto 56px;
+      text-align: center;
+    }
+
+    .section-heading .eyebrow {
+      justify-content: center;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 17px;
+      font-size: clamp(38px, 5vw, 59px);
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+
+    .section-heading p {
+      max-width: 540px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .story {
+      background: var(--paper-deep);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(48px, 9vw, 120px);
+    }
+
+    .story-image-wrap {
+      position: relative;
+      min-height: 500px;
+    }
+
+    .story-image {
+      position: absolute;
+      inset: 0 8% 7% 0;
+      overflow: hidden;
+      background: #c6b199;
+    }
+
+    .story-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+    }
+
+    .story-image::after {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(255, 255, 255, .2);
+      content: "";
+      pointer-events: none;
+    }
+
+    .story-image-note {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 178px;
+      padding: 22px 23px;
+      background: var(--sage);
+      color: white;
+    }
+
+    .story-image-note strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.3;
+    }
+
+    .story-image-note span {
+      display: block;
+      margin-top: 8px;
+      font-size: 8px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .story-copy .eyebrow {
+      margin-bottom: 19px;
+    }
+
+    .story-copy h2 {
+      max-width: 490px;
+      margin-bottom: 21px;
+      font-size: clamp(38px, 4.5vw, 56px);
+      letter-spacing: -.05em;
+      line-height: 1.06;
+    }
+
+    .story-copy > p {
+      max-width: 470px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .signature {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 31px;
+    }
+
+    .signature-line {
+      width: 42px;
+      height: 1px;
+      background: var(--wine);
+    }
+
+    .signature span {
+      color: var(--wine);
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 55px;
+      border-top: 1px solid var(--line);
+    }
+
+    .value {
+      padding: 29px 28px 0 0;
+    }
+
+    .value + .value {
+      padding-left: 28px;
+      border-left: 1px solid var(--line);
+    }
+
+    .value-number {
+      display: block;
+      margin-bottom: 13px;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 24px;
+    }
+
+    .value h3 {
+      margin-bottom: 7px;
+      font-size: 20px;
+    }
+
+    .value p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    .craft {
+      background: var(--paper);
+    }
+
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .craft-step {
+      position: relative;
+      padding: 30px 24px 34px 0;
+    }
+
+    .craft-step + .craft-step {
+      padding-left: 24px;
+      border-left: 1px solid var(--line);
+    }
+
+    .craft-step svg {
+      width: 29px;
+      height: 29px;
+      margin-bottom: 25px;
+      color: var(--wine);
+    }
+
+    .craft-step small {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .craft-step h3 {
+      margin-bottom: 10px;
+      font-size: 22px;
+      letter-spacing: -.02em;
+    }
+
+    .craft-step p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .ingredient-band {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      align-items: center;
+      gap: 70px;
+      margin-top: 73px;
+      padding: 38px 44px;
+      background: #eee7dc;
+    }
+
+    .ingredient-band h3 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -.03em;
+    }
+
+    .ingredient-band h3 em {
+      color: var(--wine);
+      font-weight: 400;
+    }
+
+    .ingredient-band p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.85;
+    }
+
+    .product {
+      background: var(--wine-dark);
+      color: #fffaf3;
+    }
+
+    .product .section-heading .eyebrow {
+      color: #e4bb8e;
+    }
+
+    .product .section-heading h2 {
+      color: #fffaf3;
+    }
+
+    .product .section-heading h2 em {
+      color: #e4bb8e;
+    }
+
+    .product .section-heading p {
+      color: rgba(255, 250, 243, .7);
+    }
+
+    .product-card {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      overflow: hidden;
+      background: #f5f0e7;
+      color: var(--ink);
+    }
+
+    .product-photo {
+      position: relative;
+      min-height: 460px;
+      overflow: hidden;
+      background: #b89a79;
+    }
+
+    .product-photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 460px;
+      object-fit: cover;
+    }
+
+    .product-photo-label {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      padding: 9px 13px;
+      background: rgba(41, 35, 31, .76);
+      color: white;
+      font-size: 9px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .product-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(30px, 5vw, 64px);
+    }
+
+    .product-copy .eyebrow {
+      margin-bottom: 17px;
+    }
+
+    .product-copy h3 {
+      margin-bottom: 12px;
+      font-size: clamp(33px, 4vw, 46px);
+      letter-spacing: -.05em;
+      line-height: 1.05;
+    }
+
+    .product-copy > p {
+      max-width: 410px;
+      margin-bottom: 21px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .tasting-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 27px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .tasting-notes li {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      color: #584e46;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .05em;
+    }
+
+    .product-footer {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding-top: 19px;
+      border-top: 1px solid var(--line);
+    }
+
+    .product-footer small {
+      display: block;
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .product-footer strong {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .quote {
+      position: relative;
+      overflow: hidden;
+      padding: 106px 0;
+      background: #e8dfd2;
+      text-align: center;
+    }
+
+    .quote::before,
+    .quote::after {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(119, 47, 54, .12);
+      border-radius: 50%;
+      content: "";
+    }
+
+    .quote::before {
+      top: -105px;
+      left: -90px;
+    }
+
+    .quote::after {
+      right: -90px;
+      bottom: -105px;
+    }
+
+    .quote-mark {
+      display: block;
+      margin-bottom: 13px;
+      color: var(--gold);
+      font-family: var(--serif);
+      font-size: 54px;
+      line-height: .7;
+    }
+
+    .quote blockquote {
+      max-width: 760px;
+      margin: 0 auto 23px;
+      font-family: var(--serif);
+      font-size: clamp(27px, 4.1vw, 47px);
+      letter-spacing: -.035em;
+      line-height: 1.25;
+    }
+
+    .quote cite {
+      color: var(--wine);
+      font-size: 9px;
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: clamp(40px, 8vw, 100px);
+    }
+
+    .faq-intro h2 {
+      margin-bottom: 17px;
+      font-size: clamp(36px, 4vw, 48px);
+      letter-spacing: -.05em;
+      line-height: 1.08;
+    }
+
+    .faq-intro p {
+      max-width: 290px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-question {
+      display: flex;
+      width: 100%;
+      min-height: 67px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 15px 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--serif);
+      font-size: 18px;
+      text-align: left;
+    }
+
+    .faq-icon {
+      position: relative;
+      flex: 0 0 25px;
+      width: 25px;
+      height: 25px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      position: absolute;
+      top: 11px;
+      left: 7px;
+      width: 9px;
+      height: 1px;
+      background: var(--wine);
+      content: "";
+      transition: transform .2s ease;
+    }
+
+    .faq-icon::after {
+      transform: rotate(90deg);
+    }
+
+    .faq-question[aria-expanded="true"] .faq-icon::after {
+      transform: rotate(0);
+    }
+
+    .faq-answer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .3s var(--ease);
+    }
+
+    .faq-answer > div {
+      overflow: hidden;
+    }
+
+    .faq-answer p {
+      max-width: 600px;
+      margin: 0;
+      padding: 0 44px 20px 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.85;
+    }
+
+    .faq-item.is-open .faq-answer {
+      grid-template-rows: 1fr;
+    }
+
+    .closing {
+      position: relative;
+      overflow: hidden;
+      padding: 100px 0;
+      background: #69745f;
+      color: white;
+      text-align: center;
+    }
+
+    .closing::before {
+      position: absolute;
+      top: -210px;
+      left: 50%;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: 50%;
+      content: "";
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 38px rgba(255, 255, 255, .025), 0 0 0 78px rgba(255, 255, 255, .025);
+    }
+
+    .closing-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .closing .eyebrow {
+      color: #e9c49b;
+    }
+
+    .closing .eyebrow::before {
+      background: currentColor;
+    }
+
+    .closing h2 {
+      margin-bottom: 18px;
+      font-size: clamp(43px, 6vw, 70px);
+      letter-spacing: -.055em;
+      line-height: 1.04;
+    }
+
+    .closing p {
+      max-width: 470px;
+      margin: 0 auto 27px;
+      color: rgba(255, 255, 255, .76);
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    .closing .button {
+      border-color: #f5f0e7;
+      background: #f5f0e7;
+      color: var(--wine-dark);
+    }
+
+    .closing .button:hover {
+      background: white;
+    }
+
+    .site-footer {
+      padding: 44px 0 24px;
+      background: #29231f;
+      color: #f5f0e7;
+    }
+
+    .footer-main {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 35px;
+      padding-bottom: 38px;
+    }
+
+    .footer-brand .brand-name {
+      font-size: 19px;
+    }
+
+    .footer-brand .brand-mark {
+      border-color: #d5b48e;
+      color: #d5b48e;
+    }
+
+    .footer-brand p {
+      max-width: 280px;
+      margin: 16px 0 0;
+      color: rgba(245, 240, 231, .6);
+      font-size: 11px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: clamp(20px, 4vw, 55px);
+      padding-top: 7px;
+    }
+
+    .footer-links a {
+      color: rgba(245, 240, 231, .75);
+      font-size: 11px;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(245, 240, 231, .16);
+      color: rgba(245, 240, 231, .5);
+      font-size: 9px;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+    }
+
+    .modal {
+      position: fixed;
+      z-index: 30;
+      inset: 0;
+      display: grid;
+      visibility: hidden;
+      place-items: center;
+      padding: 20px;
+      background: rgba(26, 21, 19, .62);
+      opacity: 0;
+      transition: opacity .2s ease, visibility .2s ease;
+    }
+
+    .modal.is-open {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: min(100%, 520px);
+      max-height: min(90svh, 760px);
+      overflow-y: auto;
+      padding: clamp(25px, 5vw, 46px);
+      background: var(--paper);
+      transform: translateY(14px);
+      transition: transform .25s var(--ease);
+    }
+
+    .modal.is-open .modal-panel {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 17px;
+      right: 17px;
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .modal-close svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .modal-panel h2 {
+      max-width: 365px;
+      margin-bottom: 9px;
+      font-size: 39px;
+      letter-spacing: -.05em;
+      line-height: 1.08;
+    }
+
+    .modal-intro {
+      max-width: 390px;
+      margin-bottom: 23px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .order-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+
+    .field label {
+      color: #514840;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 45px;
+      padding: 0 12px;
+      border: 1px solid rgba(41, 35, 31, .22);
+      border-radius: 0;
+      background: rgba(255, 255, 255, .55);
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--wine);
+      outline: 2px solid rgba(119, 47, 54, .15);
+    }
+
+    .form-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.7;
+    }
+
+    .form-message {
+      min-height: 20px;
+      margin: 0;
+      color: var(--wine);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .order-form .button {
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .noscript {
+      margin: 0;
+      padding: 12px 16px;
+      background: #fff2dc;
+      color: var(--ink);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        min-height: 610px;
+        grid-template-columns: .95fr 1.05fr;
+        gap: 38px;
+      }
+
+      .hero-visual {
+        min-height: 430px;
+      }
+
+      .story-grid {
+        gap: 48px;
+      }
+
+      .craft-step {
+        padding-right: 16px;
+      }
+
+      .craft-step + .craft-step {
+        padding-left: 16px;
+      }
+
+      .ingredient-band {
+        gap: 35px;
+        padding: 31px;
+      }
+    }
+
+    @media (max-width: 700px) {
+      html {
+        scroll-padding-top: 76px;
+      }
+
+      .announcement {
+        min-height: 30px;
+        font-size: 8px;
+      }
+
+      .nav-shell,
+      .container,
+      .hero-inner {
+        width: min(100% - 40px, var(--content));
+      }
+
+      .nav-shell {
+        min-height: 68px;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .nav-order {
+        min-height: 39px;
+        margin-left: auto;
+        margin-right: 11px;
+        padding: 0 12px;
+        font-size: 9px;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 8px 20px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+      }
+
+      .nav-links.is-open {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .nav-links li {
+        border-bottom: 1px solid rgba(41, 35, 31, .09);
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 13px 0;
+        font-size: 13px;
+      }
+
+      .nav-links a::after {
+        display: none;
+      }
+
+      .hero-inner {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 61px 0 48px;
+      }
+
+      .hero-copy {
+        padding: 0;
+      }
+
+      h1 {
+        max-width: 510px;
+        font-size: clamp(53px, 13vw, 76px);
+      }
+
+      .hero-description {
+        max-width: 440px;
+        font-size: 14px;
+      }
+
+      .hero-note {
+        margin-top: 25px;
+      }
+
+      .hero-visual {
+        min-height: min(105vw, 460px);
+      }
+
+      .hero-photo {
+        inset: 0 6% 0 3%;
+      }
+
+      .round-stamp {
+        top: 25px;
+        right: 0;
+        width: 88px;
+        height: 88px;
+      }
+
+      .round-stamp span {
+        font-size: 13px;
+      }
+
+      .hero-index {
+        right: -2px;
+        bottom: 8px;
+      }
+
+      .ticker-track {
+        gap: 18px;
+        padding: 13px 0;
+      }
+
+      .ticker-item {
+        gap: 18px;
+        font-size: 13px;
+      }
+
+      .section {
+        padding: 78px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 37px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(37px, 9vw, 52px);
+      }
+
+      .section-heading p {
+        font-size: 13px;
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .story-image-wrap {
+        min-height: min(110vw, 470px);
+      }
+
+      .story-copy h2 {
+        font-size: 45px;
+      }
+
+      .values {
+        margin-top: 38px;
+      }
+
+      .value {
+        padding: 21px 12px 0 0;
+      }
+
+      .value + .value {
+        padding-left: 12px;
+      }
+
+      .value-number {
+        margin-bottom: 8px;
+        font-size: 19px;
+      }
+
+      .value h3 {
+        font-size: 16px;
+      }
+
+      .value p {
+        font-size: 10px;
+      }
+
+      .craft-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .craft-step {
+        padding: 23px 15px 24px 0;
+      }
+
+      .craft-step + .craft-step {
+        padding-left: 15px;
+      }
+
+      .craft-step:nth-child(3) {
+        padding-left: 0;
+        border-top: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .craft-step:nth-child(4) {
+        border-top: 1px solid var(--line);
+      }
+
+      .craft-step svg {
+        margin-bottom: 15px;
+      }
+
+      .craft-step h3 {
+        font-size: 19px;
+      }
+
+      .craft-step p {
+        font-size: 11px;
+      }
+
+      .ingredient-band {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 40px;
+        padding: 25px;
+      }
+
+      .ingredient-band h3 {
+        font-size: 25px;
+      }
+
+      .product-card {
+        grid-template-columns: 1fr;
+      }
+
+      .product-photo,
+      .product-photo img {
+        min-height: min(88vw, 390px);
+        max-height: 430px;
+      }
+
+      .product-copy {
+        padding: 30px 24px;
+      }
+
+      .product-copy h3 {
+        font-size: 38px;
+      }
+
+      .quote {
+        padding: 77px 0;
+      }
+
+      .quote blockquote {
+        font-size: 31px;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .faq-intro p {
+        max-width: 450px;
+      }
+
+      .faq-question {
+        min-height: 61px;
+        font-size: 16px;
+      }
+
+      .closing {
+        padding: 77px 0;
+      }
+
+      .closing h2 {
+        font-size: 49px;
+      }
+
+      .footer-main {
+        flex-direction: column;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        gap: 17px 25px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .brand-name {
+        font-size: 15px;
+      }
+
+      .nav-order {
+        padding: 0 9px;
+        letter-spacing: .06em;
+      }
+
+      .hero-actions .button {
+        min-height: 42px;
+        padding: 0 14px;
+        font-size: 10px;
+      }
+
+      .values {
+        grid-template-columns: 1fr;
+      }
+
+      .value,
+      .value + .value {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+        border-left: 0;
+      }
+
+      .value-number {
+        display: inline-block;
+        width: 34px;
+        margin: 0;
+        vertical-align: middle;
+      }
+
+      .value h3 {
+        display: inline-block;
+        vertical-align: middle;
+      }
+
+      .value p {
+        margin-top: 6px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+    :root {
+      --acid: #d7f44a;
+      --orange: #f04e19;
+      --night: #171715;
+      --night-soft: #22221f;
+      --cream: #f1ebdc;
+      --holiday-pine: #20583c;
+      --holiday-berry: #bd3039;
+      --holiday-gold: #e9ba48;
+      --street-line: rgba(25, 24, 22, .2);
+      --display: "Anton", Impact, sans-serif;
+      --body: "Space Grotesk", Arial, sans-serif;
+      --street-shadow: 8px 8px 0 var(--night);
+      --street-ease: cubic-bezier(.16, 1, .3, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 94px;
+    }
+
+    body {
+      position: relative;
+      overflow-x: clip;
+      background: var(--cream);
+      color: var(--night);
+      font-family: var(--body);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    body::before {
+      position: fixed;
+      z-index: 15;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(20, 20, 18, .018) 0, rgba(20, 20, 18, .018) 1px, transparent 1px, transparent 4px),
+        repeating-linear-gradient(90deg, rgba(20, 20, 18, .012) 0, rgba(20, 20, 18, .012) 1px, transparent 1px, transparent 5px);
+      content: "";
+      pointer-events: none;
+      opacity: .46;
+    }
+
+    body.is-locked {
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    select {
+      font-family: var(--body);
+    }
+
+    ::selection {
+      background: var(--acid);
+      color: var(--night);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--orange);
+      outline-offset: 4px;
+    }
+
+    .progress-meter {
+      position: fixed;
+      z-index: 22;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 4px;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .progress-meter span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--acid);
+      box-shadow: 0 0 16px rgba(215, 244, 74, .6);
+      transform-origin: left center;
+    }
+
+    .announcement {
+      min-height: 32px;
+      gap: 12px;
+      background: var(--acid);
+      color: var(--night);
+      font-family: var(--body);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .announcement-dot {
+      color: var(--orange);
+      font-size: 13px;
+      animation: sticker-spin 12s linear infinite;
+    }
+
+    .site-header {
+      border-bottom: 1px solid rgba(241, 235, 220, .16);
+      background: rgba(23, 23, 21, .94);
+      color: var(--cream);
+    }
+
+    .nav-shell {
+      width: min(var(--content), calc(100% - 72px));
+      min-height: 84px;
+    }
+
+    .brand {
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 41px;
+      height: 41px;
+      border: 1px solid var(--acid);
+      border-radius: 0;
+      background: var(--acid);
+      color: var(--night);
+      transform: rotate(-6deg);
+    }
+
+    .brand-mark svg {
+      width: 25px;
+      height: 25px;
+      stroke-width: 1.8;
+    }
+
+    .brand-name {
+      color: var(--cream);
+      font-family: var(--display);
+      font-size: 20px;
+      letter-spacing: .015em;
+      line-height: .96;
+      text-transform: uppercase;
+    }
+
+    .brand-name small {
+      margin-top: 6px;
+      color: rgba(241, 235, 220, .64);
+      font-family: var(--body);
+      font-size: 8px;
+      letter-spacing: .15em;
+    }
+
+    .nav-links {
+      gap: clamp(17px, 2.4vw, 35px);
+    }
+
+    .nav-links a {
+      color: rgba(241, 235, 220, .78);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a::after {
+      bottom: -8px;
+      height: 3px;
+      background: var(--acid);
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="location"] {
+      color: var(--acid);
+    }
+
+    .nav-order,
+    .button {
+      min-height: 49px;
+      gap: 12px;
+      padding: 0 22px;
+      border: 2px solid var(--night);
+      border-radius: 0;
+      background: var(--acid);
+      box-shadow: 4px 4px 0 var(--night);
+      color: var(--night);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      transition: transform .18s var(--street-ease), box-shadow .18s var(--street-ease), background .18s ease;
+    }
+
+    .nav-order {
+      border-color: var(--acid);
+      background: var(--acid);
+      box-shadow: 4px 4px 0 var(--orange);
+      text-transform: uppercase;
+    }
+
+    .nav-order:hover,
+    .button:hover {
+      transform: translate(3px, 3px) rotate(-1deg);
+      background: var(--orange);
+      box-shadow: 1px 1px 0 var(--night);
+      color: var(--cream);
+    }
+
+    .nav-order:hover {
+      border-color: var(--orange);
+      box-shadow: 1px 1px 0 var(--acid);
+    }
+
+    .button--outline {
+      border-color: var(--cream);
+      background: transparent;
+      box-shadow: 4px 4px 0 var(--acid);
+      color: var(--cream);
+    }
+
+    .button--outline:hover {
+      border-color: var(--acid);
+      background: var(--acid);
+      color: var(--night);
+    }
+
+    .menu-toggle {
+      border-color: rgba(241, 235, 220, .55);
+      border-radius: 0;
+      color: var(--acid);
+    }
+
+    .hero {
+      min-height: min(790px, calc(100svh - 116px));
+      background-color: var(--night);
+      background-image:
+        linear-gradient(115deg, rgba(23, 23, 21, .99) 0%, rgba(23, 23, 21, .96) 40%, rgba(23, 23, 21, .24) 77%, rgba(23, 23, 21, .38) 100%),
+        repeating-linear-gradient(135deg, transparent 0, transparent 34px, rgba(241, 235, 220, .035) 35px, transparent 36px);
+      color: var(--cream);
+    }
+
+    .holiday-lights {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      right: 3%;
+      left: 3%;
+      display: flex;
+      height: 34px;
+      justify-content: space-around;
+      pointer-events: none;
+    }
+
+    .holiday-lights::before {
+      position: absolute;
+      top: -1px;
+      right: 1%;
+      left: 1%;
+      height: 22px;
+      border-bottom: 1px solid rgba(241, 235, 220, .48);
+      border-radius: 0 0 50% 50%;
+      content: "";
+    }
+
+    .holiday-lights span {
+      position: relative;
+      width: 10px;
+      height: 13px;
+      margin-top: 11px;
+      border-radius: 45% 45% 55% 55%;
+      background: var(--acid);
+      box-shadow: 0 0 12px rgba(215, 244, 74, .7);
+      animation: holiday-light-glow 2.2s ease-in-out infinite alternate;
+    }
+
+    .holiday-lights span::before {
+      position: absolute;
+      top: -3px;
+      left: 3px;
+      width: 4px;
+      height: 4px;
+      background: var(--cream);
+      content: "";
+    }
+
+    .holiday-lights span:nth-child(3n + 2) {
+      background: #e74d42;
+      box-shadow: 0 0 12px rgba(231, 77, 66, .72);
+    }
+
+    .holiday-lights span:nth-child(3n) {
+      background: #68b67b;
+      box-shadow: 0 0 12px rgba(104, 182, 123, .72);
+    }
+
+    .holiday-lights span:nth-child(2) {
+      animation-delay: .35s;
+    }
+
+    .holiday-lights span:nth-child(3) {
+      animation-delay: .7s;
+    }
+
+    .holiday-lights span:nth-child(4) {
+      animation-delay: 1.05s;
+    }
+
+    .holiday-lights span:nth-child(5) {
+      animation-delay: 1.4s;
+    }
+
+    .holiday-lights span:nth-child(6) {
+      animation-delay: 1.75s;
+    }
+
+    @keyframes holiday-light-glow {
+      from {
+        opacity: .58;
+        transform: translateY(0) scale(.88);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(2px) scale(1.12);
+      }
+    }
+
+    .hero::before {
+      top: auto;
+      right: -120px;
+      bottom: -300px;
+      left: auto;
+      width: 650px;
+      height: 650px;
+      border: 1px solid rgba(215, 244, 74, .35);
+      box-shadow: 0 0 0 22px rgba(215, 244, 74, .025), 0 0 0 56px rgba(215, 244, 74, .025), 0 0 0 110px rgba(215, 244, 74, .025);
+      animation: orbit-slow 40s linear infinite;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      min-height: min(790px, calc(100svh - 116px));
+      grid-template-columns: 1.04fr .96fr;
+      gap: clamp(15px, 3vw, 48px);
+      padding: 70px 0 82px;
+    }
+
+    .hero-copy {
+      z-index: 3;
+      max-width: 750px;
+      padding: 8px 0 28px;
+    }
+
+    .eyebrow {
+      gap: 10px;
+      color: var(--orange);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 30px;
+      height: 3px;
+      background: var(--acid);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--display);
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 780px;
+      margin-bottom: 24px;
+      color: var(--cream);
+      font-size: clamp(70px, 10.1vw, 146px);
+      letter-spacing: -.035em;
+      line-height: .84;
+      text-wrap: balance;
+    }
+
+    #hero-title:focus {
+      outline: none;
+    }
+
+    h1 em,
+    .section-heading em {
+      color: var(--acid);
+      font-style: normal;
+    }
+
+    .hero-description {
+      max-width: 430px;
+      margin-bottom: 29px;
+      color: rgba(241, 235, 220, .76);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      gap: 16px;
+    }
+
+    .hero-note {
+      margin-top: 36px;
+      color: rgba(241, 235, 220, .69);
+      font-size: 10px;
+    }
+
+    .hero-note-mark {
+      border: 2px solid var(--orange);
+      border-radius: 0;
+      color: var(--acid);
+      font-family: var(--display);
+      transform: rotate(-8deg);
+    }
+
+    .hero-note strong {
+      color: var(--cream);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .hero-visual {
+      min-height: 530px;
+      isolation: isolate;
+      perspective: 900px;
+    }
+
+    .hero-photo {
+      inset: 7% 0 3% 6%;
+      overflow: hidden;
+      border: 1px solid rgba(241, 235, 220, .32);
+      border-radius: 0;
+      background: #66503a;
+      box-shadow: 14px 14px 0 var(--orange);
+      transform: rotate(2deg);
+      transition: transform .5s var(--street-ease);
+    }
+
+    .hero-photo img {
+      width: 112%;
+      max-width: none;
+      height: 112%;
+      object-position: 54% 50%;
+      filter: saturate(.88) contrast(1.13);
+      transform: translate3d(var(--photo-x, 0), var(--photo-y, 0), 0) scale(1.04);
+      transition: filter .6s ease, transform .15s linear;
+    }
+
+    .hero-visual:hover .hero-photo {
+      transform: rotate(0) scale(1.01);
+    }
+
+    .hero-photo::after {
+      background: linear-gradient(180deg, rgba(23, 23, 21, .05) 22%, rgba(23, 23, 21, .78) 100%);
+    }
+
+    .photo-caption {
+      right: 27px;
+      bottom: 23px;
+      left: 27px;
+      color: var(--cream);
+      font-family: var(--display);
+      font-size: clamp(24px, 3vw, 38px);
+      font-style: normal;
+      line-height: .98;
+      text-transform: uppercase;
+    }
+
+    .photo-caption span {
+      margin-top: 9px;
+      color: var(--acid);
+      font-family: var(--body);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+
+    .round-stamp {
+      top: 25px;
+      right: -25px;
+      width: 126px;
+      height: 126px;
+      border: 2px solid var(--night);
+      border-radius: 50%;
+      background: var(--acid);
+      box-shadow: 5px 5px 0 var(--night);
+      color: var(--night);
+      transform: rotate(11deg);
+      animation: stamp-bob 4.5s ease-in-out infinite;
+    }
+
+    .round-stamp span {
+      max-width: 95px;
+      font-family: var(--display);
+      font-size: 18px;
+      line-height: 1.03;
+      text-transform: uppercase;
+    }
+
+    .round-stamp small {
+      margin-top: 5px;
+      font-family: var(--body);
+      font-size: 7px;
+      font-weight: 700;
+    }
+
+    .hero-index {
+      right: -25px;
+      bottom: 22px;
+      color: var(--acid);
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .hero-scribble {
+      position: absolute;
+      z-index: 4;
+      display: inline-block;
+      padding: 8px 12px;
+      border: 2px solid var(--night);
+      background: var(--orange);
+      box-shadow: 4px 4px 0 var(--night);
+      color: var(--cream);
+      font-family: var(--display);
+      font-size: 14px;
+      letter-spacing: .06em;
+      transform: rotate(-9deg);
+    }
+
+    .hero-scribble--one {
+      right: 14%;
+      bottom: 18%;
+    }
+
+    .hero-scribble--two {
+      top: 16%;
+      left: -9%;
+      border-color: var(--night);
+      background: var(--cream);
+      color: var(--night);
+      font-size: 9px;
+      transform: rotate(-90deg);
+    }
+
+    .ticker {
+      position: relative;
+      z-index: 2;
+      border-top: 2px solid var(--night);
+      border-bottom: 2px solid var(--night);
+      background: var(--acid);
+    }
+
+    .ticker-track {
+      gap: 34px;
+      padding: 14px 0;
+      animation-duration: 27s;
+    }
+
+    .ticker-item {
+      gap: 34px;
+      color: var(--night);
+      font-family: var(--display);
+      font-size: 18px;
+      font-style: normal;
+      letter-spacing: .025em;
+      text-transform: uppercase;
+    }
+
+    .ticker-item::after {
+      color: var(--orange);
+      font-size: 18px;
+    }
+
+    .section {
+      padding: clamp(88px, 10vw, 142px) 0;
+    }
+
+    .container {
+      width: min(var(--content), calc(100% - 72px));
+    }
+
+    .section-heading {
+      max-width: 800px;
+      margin-bottom: 68px;
+      text-align: left;
+    }
+
+    .section-heading .eyebrow {
+      justify-content: flex-start;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 19px;
+      font-size: clamp(48px, 7.2vw, 92px);
+      letter-spacing: -.02em;
+      line-height: .92;
+    }
+
+    .section-heading p {
+      max-width: 540px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .story {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(25, 24, 22, .12) .7px, transparent .7px);
+      background-size: 9px 9px;
+    }
+
+    .story::after {
+      position: absolute;
+      top: 8%;
+      right: -140px;
+      width: 280px;
+      height: 280px;
+      border: 2px solid var(--orange);
+      border-radius: 50%;
+      content: "";
+      opacity: .2;
+      pointer-events: none;
+    }
+
+    .story-grid {
+      gap: clamp(50px, 8vw, 130px);
+    }
+
+    .story-image-wrap {
+      min-height: 570px;
+    }
+
+    .story-image {
+      inset: 0 7% 7% 0;
+      border: 2px solid var(--night);
+      box-shadow: var(--street-shadow);
+      transform: rotate(-2deg);
+      transition: transform .6s var(--street-ease);
+    }
+
+    .story-image-wrap:hover .story-image {
+      transform: rotate(0) translateY(-4px);
+    }
+
+    .story-image img {
+      filter: saturate(.74) contrast(1.1);
+    }
+
+    .story-image-note {
+      right: -4px;
+      bottom: 0;
+      width: 230px;
+      min-height: 160px;
+      padding: 24px;
+      border: 2px solid var(--night);
+      background: var(--acid);
+      box-shadow: 6px 6px 0 var(--night);
+      color: var(--night);
+      transform: rotate(3deg);
+    }
+
+    .story-image-note strong {
+      font-family: var(--display);
+      font-size: 28px;
+      line-height: .98;
+      text-transform: uppercase;
+    }
+
+    .story-image-note span {
+      margin-top: 12px;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .story-copy h2 {
+      max-width: 600px;
+      margin-bottom: 24px;
+      font-family: var(--display);
+      font-size: clamp(48px, 6vw, 78px);
+      letter-spacing: -.025em;
+      line-height: .96;
+      text-transform: uppercase;
+    }
+
+    .story-copy h2 em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    .story-copy > p {
+      max-width: 520px;
+      color: #4e493f;
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .signature-line {
+      width: 50px;
+      height: 3px;
+      background: var(--orange);
+    }
+
+    .signature span {
+      color: var(--night);
+      font-family: var(--display);
+      font-size: 17px;
+      font-style: normal;
+      text-transform: uppercase;
+    }
+
+    .values {
+      position: relative;
+      z-index: 1;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 78px;
+      border-top: 2px solid var(--night);
+    }
+
+    .value {
+      min-height: 200px;
+      padding: 25px 27px 0 0;
+    }
+
+    .value + .value {
+      padding-left: 27px;
+      border-left: 2px solid var(--night);
+    }
+
+    .value-number {
+      color: var(--orange);
+      font-family: var(--display);
+      font-size: 22px;
+    }
+
+    .value h3 {
+      margin-bottom: 9px;
+      font-size: 24px;
+      letter-spacing: .01em;
+    }
+
+    .value p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .craft {
+      position: relative;
+      overflow: hidden;
+      background: var(--night);
+      color: var(--cream);
+    }
+
+    .craft::before {
+      position: absolute;
+      top: -280px;
+      left: 62%;
+      width: 600px;
+      height: 600px;
+      border: 1px solid rgba(215, 244, 74, .15);
+      border-radius: 50%;
+      box-shadow: 0 0 0 36px rgba(215, 244, 74, .025), 0 0 0 90px rgba(215, 244, 74, .025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .craft .section-heading,
+    .craft .craft-grid,
+    .craft .ingredient-band,
+    .craft .ritual-controls {
+      position: relative;
+      z-index: 1;
+    }
+
+    .craft .section-heading .eyebrow {
+      color: var(--acid);
+    }
+
+    .craft .section-heading h2 {
+      max-width: 740px;
+      color: var(--cream);
+    }
+
+    .craft .section-heading p {
+      color: rgba(241, 235, 220, .69);
+    }
+
+    .craft-grid {
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(241, 235, 220, .34);
+      border-bottom: 1px solid rgba(241, 235, 220, .34);
+    }
+
+    .craft-step {
+      min-height: 312px;
+      padding: 30px 24px 24px 0;
+      transition: background .3s ease, transform .3s var(--street-ease);
+    }
+
+    .craft-step + .craft-step {
+      padding-left: 24px;
+      border-left: 1px solid rgba(241, 235, 220, .34);
+    }
+
+    .craft-step svg {
+      width: 35px;
+      height: 35px;
+      margin-bottom: 25px;
+      color: var(--acid);
+      stroke-width: 1.6;
+    }
+
+    .craft-step small {
+      color: var(--orange);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .craft-step h3 {
+      margin-bottom: 11px;
+      color: var(--cream);
+      font-size: 25px;
+      line-height: 1;
+    }
+
+    .craft-step p {
+      margin-bottom: 17px;
+      color: rgba(241, 235, 220, .67);
+      font-size: 11px;
+    }
+
+    .craft-step.is-active {
+      background: rgba(215, 244, 74, .16);
+      box-shadow: inset 0 4px 0 var(--acid), 0 12px 28px rgba(0, 0, 0, .2);
+    }
+
+    .craft-step.is-active svg {
+      color: var(--acid);
+      animation: ritual-step-pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes ritual-step-pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.14) rotate(-5deg);
+      }
+    }
+
+    .ritual-step-button {
+      padding: 0 0 4px;
+      border: 0;
+      border-bottom: 1px solid var(--acid);
+      background: transparent;
+      color: var(--acid);
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .ritual-step-button span {
+      margin-left: 5px;
+      color: var(--orange);
+      transition: transform .2s ease;
+    }
+
+    .ritual-step-button:hover span {
+      display: inline-block;
+      transform: translate(3px, -2px);
+    }
+
+    .ritual-step-button[aria-pressed="true"] {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .ingredient-band {
+      grid-template-columns: .8fr 1.2fr;
+      gap: 65px;
+      margin-top: 70px;
+      padding: 35px 0;
+      border-top: 1px solid rgba(241, 235, 220, .34);
+      border-bottom: 1px solid rgba(241, 235, 220, .34);
+      background: transparent;
+    }
+
+    .ingredient-band h3 {
+      color: var(--cream);
+      font-family: var(--display);
+      font-size: 35px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .ingredient-band h3 em {
+      color: var(--acid);
+      font-style: normal;
+    }
+
+    .ingredient-band p {
+      color: rgba(241, 235, 220, .72);
+      font-size: 12px;
+    }
+
+    .ritual-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      margin-top: 26px;
+    }
+
+    .ritual-controls p {
+      margin: 0;
+      color: rgba(241, 235, 220, .7);
+      font-size: 11px;
+    }
+
+    .ritual-status-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .ritual-progress {
+      display: grid;
+      max-width: 280px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    .ritual-progress span {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(241, 235, 220, .25);
+      transition: background .3s ease, box-shadow .3s ease;
+    }
+
+    .ritual-progress span.is-complete {
+      background: var(--acid);
+      box-shadow: 0 0 12px rgba(215, 244, 74, .4);
+    }
+
+    .ritual-controls .button {
+      flex: 0 0 auto;
+    }
+
+    .gathering {
+      position: relative;
+      overflow: hidden;
+      background: var(--orange);
+      color: var(--night);
+    }
+
+    .gathering::after {
+      position: absolute;
+      right: -125px;
+      bottom: -190px;
+      width: 470px;
+      height: 470px;
+      border: 2px solid rgba(25, 24, 22, .25);
+      border-radius: 50%;
+      box-shadow: 0 0 0 26px rgba(25, 24, 22, .035), 0 0 0 65px rgba(25, 24, 22, .035);
+      content: "";
+      pointer-events: none;
+    }
+
+    .gathering-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: clamp(50px, 8vw, 130px);
+    }
+
+    .gathering-copy .eyebrow {
+      color: var(--night);
+    }
+
+    .gathering-copy .eyebrow::before {
+      background: var(--acid);
+    }
+
+    .gathering-copy h2 {
+      margin-bottom: 18px;
+      font-size: clamp(47px, 6.4vw, 78px);
+      letter-spacing: -.02em;
+      line-height: .94;
+    }
+
+    .gathering-copy h2 em {
+      color: var(--cream);
+      font-style: normal;
+    }
+
+    .gathering-copy > p {
+      max-width: 515px;
+      color: rgba(25, 24, 22, .78);
+      font-size: 13px;
+    }
+
+    .guest-picker {
+      display: flex;
+      width: min(100%, 430px);
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-top: 30px;
+      padding: 12px;
+      border: 2px solid var(--night);
+      background: var(--cream);
+      box-shadow: 6px 6px 0 var(--night);
+    }
+
+    .guest-stepper {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      place-items: center;
+      border: 2px solid var(--night);
+      background: var(--acid);
+      color: var(--night);
+      cursor: pointer;
+      font-family: var(--display);
+      font-size: 26px;
+      line-height: 1;
+      transition: transform .16s ease, background .16s ease;
+    }
+
+    .guest-stepper:hover {
+      background: var(--orange);
+      transform: rotate(-6deg);
+    }
+
+    .guest-input-wrap {
+      display: grid;
+      justify-items: center;
+      gap: 2px;
+    }
+
+    .guest-input-wrap span {
+      color: var(--muted);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .guest-input-wrap input {
+      width: 90px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--night);
+      font-family: var(--display);
+      font-size: 37px;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .guest-range {
+      display: block;
+      width: min(100%, 430px);
+      height: 8px;
+      margin: 21px 0 5px;
+      accent-color: var(--night);
+      cursor: pointer;
+    }
+
+    .guest-range-labels {
+      display: flex;
+      width: min(100%, 430px);
+      justify-content: space-between;
+      color: rgba(25, 24, 22, .7);
+      font-size: 9px;
+      font-weight: 600;
+    }
+
+    .gathering-copy .gathering-note {
+      max-width: 420px;
+      margin-top: 17px;
+      color: rgba(25, 24, 22, .68);
+      font-size: 10px;
+      line-height: 1.65;
+    }
+
+    .share-card {
+      position: relative;
+      min-height: 400px;
+      overflow: hidden;
+      padding: clamp(28px, 5vw, 55px);
+      border: 2px solid var(--night);
+      background: var(--acid);
+      box-shadow: 12px 12px 0 var(--night);
+      transform: rotate(2deg);
+      transition: transform .3s var(--street-ease);
+    }
+
+    .share-card:hover {
+      transform: rotate(0) translateY(-5px);
+    }
+
+    .share-card::before {
+      position: absolute;
+      top: -150px;
+      right: -150px;
+      width: 320px;
+      height: 320px;
+      border: 1px solid rgba(25, 24, 22, .25);
+      border-radius: 50%;
+      box-shadow: 0 0 0 20px rgba(25, 24, 22, .025), 0 0 0 48px rgba(25, 24, 22, .025);
+      content: "";
+    }
+
+    .share-card-kicker {
+      position: relative;
+      z-index: 1;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+
+    .share-card-number {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-top: 29px;
+    }
+
+    .share-card-number span {
+      font-family: var(--display);
+      font-size: clamp(110px, 16vw, 180px);
+      letter-spacing: -.04em;
+      line-height: .85;
+    }
+
+    .share-card-number small {
+      font-family: var(--display);
+      font-size: 23px;
+      text-transform: uppercase;
+    }
+
+    .share-card > p {
+      position: relative;
+      z-index: 1;
+      max-width: 280px;
+      margin: 16px 0 25px;
+      font-family: var(--display);
+      font-size: 27px;
+      line-height: 1.02;
+      text-transform: uppercase;
+    }
+
+    .slice-track {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      max-width: 240px;
+    }
+
+    .slice-track span {
+      display: block;
+      width: 15px;
+      height: 21px;
+      border: 1px solid var(--night);
+      background: var(--orange);
+      transform: rotate(16deg);
+      animation: slice-pop .25s var(--street-ease) both;
+    }
+
+    .slice-track span.is-extra {
+      background: var(--cream);
+    }
+
+    .share-card-stamp {
+      position: absolute;
+      right: 24px;
+      bottom: 26px;
+      display: grid;
+      width: 84px;
+      height: 84px;
+      place-content: center;
+      border: 2px solid var(--night);
+      border-radius: 50%;
+      background: var(--orange);
+      font-family: var(--display);
+      font-size: 16px;
+      line-height: .95;
+      text-align: center;
+      transform: rotate(10deg);
+    }
+
+    .product {
+      position: relative;
+      overflow: hidden;
+      background: var(--night);
+      color: var(--cream);
+    }
+
+    .product::before {
+      position: absolute;
+      top: 3%;
+      left: -90px;
+      width: 180px;
+      height: 180px;
+      border: 1px solid var(--acid);
+      border-radius: 50%;
+      box-shadow: 0 0 0 14px rgba(215, 244, 74, .04), 0 0 0 34px rgba(215, 244, 74, .035);
+      content: "";
+    }
+
+    .product .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .product .section-heading {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .product .section-heading .eyebrow {
+      color: var(--acid);
+    }
+
+    .product .section-heading h2 {
+      color: var(--cream);
+    }
+
+    .product .section-heading p {
+      color: rgba(241, 235, 220, .68);
+    }
+
+    .product-card {
+      border: 2px solid var(--cream);
+      background: var(--cream);
+      box-shadow: 12px 12px 0 var(--orange);
+      color: var(--night);
+      transform: rotate(-.7deg);
+      transition: transform .4s var(--street-ease), box-shadow .4s ease;
+    }
+
+    .product-card:hover {
+      box-shadow: 17px 17px 0 var(--acid);
+      transform: rotate(0);
+    }
+
+    .product-photo {
+      min-height: 530px;
+      background: var(--orange);
+    }
+
+    .product-photo img {
+      min-height: 530px;
+      filter: saturate(.76) contrast(1.13);
+      transition: transform .8s var(--street-ease), filter .5s ease;
+    }
+
+    .product-card:hover .product-photo img {
+      filter: saturate(1.05) contrast(1.07);
+      transform: scale(1.04);
+    }
+
+    .product-photo-label {
+      right: 17px;
+      bottom: 17px;
+      border: 1px solid var(--night);
+      background: var(--acid);
+      color: var(--night);
+      font-weight: 700;
+    }
+
+    .product-copy {
+      padding: clamp(32px, 5vw, 66px);
+    }
+
+    .product-copy .eyebrow {
+      color: var(--orange);
+    }
+
+    .product-copy h3 {
+      font-size: clamp(43px, 5.4vw, 68px);
+      letter-spacing: -.02em;
+      line-height: .94;
+    }
+
+    .product-copy h3 em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    .product-copy > p {
+      max-width: 410px;
+      color: #504b42;
+      font-size: 13px;
+    }
+
+    .tasting-notes {
+      gap: 7px;
+    }
+
+    .tasting-notes li {
+      border: 1px solid var(--night);
+      background: var(--acid);
+      color: var(--night);
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .product-footer {
+      align-items: flex-end;
+      border-top: 2px solid var(--night);
+    }
+
+    .product-footer small {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .product-footer strong {
+      font-family: var(--display);
+      font-size: 20px;
+      text-transform: uppercase;
+    }
+
+    .pan-gallery {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper-deep);
+      background-image: radial-gradient(rgba(25, 24, 22, .1) .8px, transparent .8px);
+      background-size: 11px 11px;
+    }
+
+    .pan-gallery .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .pan-gallery .section-heading {
+      max-width: 760px;
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    .pan-gallery .section-heading h2 em {
+      color: var(--orange);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+    }
+
+    .gallery-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      margin: 0;
+      border: 2px solid var(--night);
+      background: var(--cream);
+      box-shadow: 7px 7px 0 var(--night);
+      transform: rotate(1deg);
+      transition: transform .38s var(--street-ease), box-shadow .38s ease;
+    }
+
+    .gallery-card:nth-child(2) {
+      transform: rotate(-1.3deg);
+    }
+
+    .gallery-card:nth-child(3) {
+      transform: rotate(.7deg);
+    }
+
+    .gallery-card:hover {
+      z-index: 2;
+      box-shadow: 11px 11px 0 var(--orange);
+      transform: translateY(-5px) rotate(0);
+    }
+
+    .gallery-card--wide {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      transform: rotate(-.35deg);
+    }
+
+    .gallery-image {
+      position: relative;
+      display: block;
+      min-width: 0;
+      aspect-ratio: 1.38;
+      overflow: hidden;
+      background: #684728;
+    }
+
+    .gallery-card--wide .gallery-image {
+      flex: 1 1 68%;
+      aspect-ratio: auto;
+      min-height: 340px;
+    }
+
+    .gallery-image::after {
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(0deg, rgba(23, 23, 21, .46), transparent);
+      content: "";
+      pointer-events: none;
+    }
+
+    .gallery-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(.88) contrast(1.05);
+      transition: transform .7s var(--street-ease), filter .5s ease;
+    }
+
+    .gallery-card:hover .gallery-image img {
+      filter: saturate(1.08) contrast(1.04);
+      transform: scale(1.06);
+    }
+
+    .gallery-image-index {
+      position: absolute;
+      z-index: 1;
+      top: 15px;
+      left: 15px;
+      display: grid;
+      width: 37px;
+      height: 37px;
+      place-items: center;
+      border: 2px solid var(--night);
+      background: var(--acid);
+      color: var(--night);
+      font-family: var(--display);
+      font-size: 15px;
+      transform: rotate(-7deg);
+    }
+
+    .gallery-caption {
+      display: grid;
+      flex: 1;
+      align-content: start;
+      gap: 9px;
+      padding: 21px 22px 23px;
+    }
+
+    .gallery-card--wide .gallery-caption {
+      width: 32%;
+      align-content: center;
+      padding: 30px;
+    }
+
+    .gallery-stage {
+      color: var(--orange);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .16em;
+    }
+
+    .gallery-caption strong {
+      max-width: 360px;
+      font-family: var(--display);
+      font-size: clamp(21px, 2.5vw, 31px);
+      font-weight: 400;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .gallery-card--wide .gallery-caption strong {
+      font-size: clamp(29px, 3.8vw, 48px);
+    }
+
+    .photo-credit {
+      width: fit-content;
+      margin-top: 5px;
+      color: #585248;
+      font-size: 9px;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .photo-credit:hover {
+      color: var(--orange);
+    }
+
+    .photo-credit--overlay {
+      position: absolute;
+      z-index: 2;
+      bottom: 12px;
+      left: 12px;
+      max-width: calc(100% - 24px);
+      margin: 0;
+      padding: 6px 8px;
+      background: rgba(23, 23, 21, .82);
+      color: var(--cream);
+      font-size: 9px;
+      line-height: 1.35;
+    }
+
+    .hero-photo .photo-credit--overlay {
+      top: 12px;
+      bottom: auto;
+    }
+
+    .photo-credit--overlay:hover {
+      color: var(--acid);
+    }
+
+    .gallery-cut-link {
+      display: flex;
+      width: fit-content;
+      align-items: center;
+      gap: 13px;
+      margin: 38px 0 0 auto;
+      padding: 0 0 5px;
+      border-bottom: 2px solid var(--night);
+      color: var(--night);
+      font-size: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .gallery-cut-link span {
+      color: var(--orange);
+      font-size: 15px;
+      transition: transform .2s ease;
+    }
+
+    .gallery-cut-link:hover span {
+      transform: translateY(3px);
+    }
+
+    .cut-studio {
+      position: relative;
+      overflow: hidden;
+      background: var(--night);
+      color: var(--cream);
+    }
+
+    .cut-studio::before {
+      position: absolute;
+      right: -210px;
+      bottom: -240px;
+      width: 580px;
+      height: 580px;
+      border: 1px solid rgba(215, 244, 74, .18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 32px rgba(215, 244, 74, .025), 0 0 0 78px rgba(215, 244, 74, .025);
+      content: "";
+      pointer-events: none;
+    }
+
+    .cut-studio .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cut-heading {
+      max-width: 860px;
+    }
+
+    .cut-heading .eyebrow {
+      color: var(--acid);
+    }
+
+    .cut-heading h2 {
+      color: var(--cream);
+    }
+
+    .cut-heading h2 em {
+      color: var(--orange);
+    }
+
+    .cut-heading p {
+      color: rgba(241, 235, 220, .7);
+    }
+
+    .cut-grid {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      align-items: center;
+      gap: clamp(40px, 7vw, 100px);
+    }
+
+    .cut-demo {
+      min-width: 0;
+    }
+
+    .cut-scene {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      isolation: isolate;
+      border: 2px solid rgba(241, 235, 220, .72);
+      background:
+        radial-gradient(ellipse at 50% 49%, rgba(240, 78, 25, .16), transparent 49%),
+        repeating-linear-gradient(135deg, transparent 0 25px, rgba(241, 235, 220, .035) 26px, transparent 27px),
+        #24231f;
+      box-shadow: 9px 9px 0 var(--orange);
+    }
+
+    .cut-scene::before {
+      position: absolute;
+      right: 7%;
+      bottom: 10%;
+      left: 7%;
+      height: 1px;
+      background: rgba(241, 235, 220, .21);
+      content: "";
+    }
+
+    .cut-whole-loaf {
+      position: absolute;
+      z-index: 1;
+      top: 12%;
+      left: -3%;
+      width: 106%;
+      height: 81%;
+      overflow: visible;
+      clip-path: inset(0 var(--loaf-clip, 17%) 0 0);
+      transition: clip-path .48s var(--street-ease);
+    }
+
+    .cut-knife {
+      position: absolute;
+      z-index: 4;
+      top: 17%;
+      left: var(--knife-position, 76%);
+      width: clamp(110px, 18vw, 190px);
+      overflow: visible;
+      opacity: var(--knife-opacity, 0);
+      transform: rotate(-53deg) translateX(-50%);
+      transform-origin: 50% 80%;
+      transition: left .35s var(--street-ease), opacity .24s ease;
+      pointer-events: none;
+    }
+
+    .cut-cross-section {
+      position: absolute;
+      z-index: 3;
+      right: 3%;
+      bottom: 5%;
+      width: clamp(155px, 23vw, 245px);
+      max-width: 39%;
+      height: auto;
+      overflow: visible;
+      filter: drop-shadow(0 11px 10px rgba(0, 0, 0, .35));
+      transform: translateX(var(--slice-offset, 34px)) rotate(4deg);
+      transform-origin: center bottom;
+      transition: transform .45s var(--street-ease);
+    }
+
+    .cut-scene-tag {
+      position: absolute;
+      z-index: 5;
+      bottom: 15px;
+      left: 17px;
+      color: var(--acid);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .15em;
+    }
+
+    .cut-range-wrap {
+      display: grid;
+      gap: 9px;
+      margin-top: 27px;
+    }
+
+    .cut-control-label {
+      color: var(--cream);
+      font-family: var(--display);
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+
+    .cut-slider {
+      width: 100%;
+      height: 10px;
+      margin: 8px 0;
+      accent-color: var(--acid);
+      cursor: ew-resize;
+    }
+
+    .cut-range-labels {
+      display: flex;
+      justify-content: space-between;
+      color: rgba(241, 235, 220, .56);
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: .1em;
+    }
+
+    .cut-output {
+      min-height: 22px;
+      margin-top: 7px;
+      color: var(--acid);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .cut-copy {
+      min-width: 0;
+    }
+
+    .cut-copy-kicker {
+      margin-bottom: 10px;
+      color: var(--orange);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .18em;
+    }
+
+    .cut-copy h3 {
+      margin-bottom: 11px;
+      color: var(--cream);
+      font-size: clamp(38px, 4.4vw, 57px);
+      line-height: .96;
+    }
+
+    .cut-copy h3 em {
+      color: var(--acid);
+      font-style: normal;
+    }
+
+    .cut-copy-intro {
+      margin-bottom: 22px;
+      color: rgba(241, 235, 220, .66);
+      font-size: 12px;
+    }
+
+    .cut-ingredient-list {
+      display: grid;
+      border-top: 1px solid rgba(241, 235, 220, .28);
+    }
+
+    .cut-ingredient {
+      display: grid;
+      grid-template-columns: 18px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      min-height: 65px;
+      padding: 10px 3px;
+      border: 0;
+      border-bottom: 1px solid rgba(241, 235, 220, .28);
+      background: transparent;
+      color: var(--cream);
+      cursor: pointer;
+      text-align: left;
+      transition: padding .22s var(--street-ease), background .22s ease;
+    }
+
+    .cut-ingredient:hover,
+    .cut-ingredient.is-active {
+      padding-right: 11px;
+      padding-left: 11px;
+      background: rgba(215, 244, 74, .08);
+    }
+
+    .ingredient-swatch {
+      display: block;
+      width: 15px;
+      height: 15px;
+      border: 2px solid var(--cream);
+      border-radius: 50%;
+    }
+
+    .ingredient-swatch--ham {
+      background: #bc4146;
+    }
+
+    .ingredient-swatch--olives {
+      background: #718b48;
+    }
+
+    .ingredient-swatch--raisins {
+      background: #402522;
+    }
+
+    .ingredient-swatch--crumb {
+      background: #edcc91;
+    }
+
+    .cut-ingredient strong,
+    .cut-ingredient small {
+      display: block;
+    }
+
+    .cut-ingredient strong {
+      font-family: var(--display);
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+    }
+
+    .cut-ingredient small {
+      margin-top: 1px;
+      color: rgba(241, 235, 220, .56);
+      font-size: 9px;
+    }
+
+    .ingredient-arrow {
+      color: var(--acid);
+      opacity: 0;
+      transform: translate(-4px, 4px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .cut-ingredient:hover .ingredient-arrow,
+    .cut-ingredient.is-active .ingredient-arrow {
+      opacity: 1;
+      transform: translate(0);
+    }
+
+    .cut-layer-detail {
+      min-height: 58px;
+      margin: 18px 0 13px;
+      color: rgba(241, 235, 220, .75);
+      font-size: 11px;
+      line-height: 1.75;
+    }
+
+    .cut-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--orange);
+      color: var(--cream);
+      font-size: 9px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .cut-back-link span {
+      color: var(--orange);
+      transition: transform .2s ease;
+    }
+
+    .cut-back-link:hover span {
+      transform: translate(3px, -3px);
+    }
+
+    .cut-scene[data-active-layer="ham"] .layer-ham,
+    .cut-scene[data-active-layer="olives"] .layer-olives,
+    .cut-scene[data-active-layer="raisins"] .layer-raisins,
+    .cut-scene[data-active-layer="crumb"] .layer-crumb {
+      filter: drop-shadow(0 0 7px rgba(215, 244, 74, .9));
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .cut-scene[data-active-layer="ham"] .layer-ham {
+      stroke-width: 27;
+    }
+
+    .cut-scene[data-active-layer="olives"] .layer-olives {
+      stroke: var(--acid);
+      stroke-width: 8;
+    }
+
+    .cut-scene[data-active-layer="raisins"] .layer-raisins {
+      stroke: var(--acid);
+      stroke-width: 7;
+    }
+
+    .cut-scene[data-active-layer="crumb"] .layer-crumb {
+      stroke: var(--acid);
+      stroke-width: 8;
+    }
+
+    .quote {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(100px, 13vw, 170px) 0;
+      background: var(--acid);
+      color: var(--night);
+    }
+
+    .quote::before,
+    .quote::after {
+      width: 340px;
+      height: 340px;
+      border: 2px solid rgba(25, 24, 22, .24);
+      box-shadow: 0 0 0 28px rgba(25, 24, 22, .035), 0 0 0 74px rgba(25, 24, 22, .025);
+    }
+
+    .quote::before {
+      top: -170px;
+      left: -150px;
+    }
+
+    .quote::after {
+      right: -150px;
+      bottom: -170px;
+    }
+
+    .quote-mark {
+      color: var(--orange);
+      font-family: var(--display);
+      font-size: 76px;
+    }
+
+    .quote blockquote {
+      max-width: 920px;
+      margin-bottom: 30px;
+      font-family: var(--display);
+      font-size: clamp(42px, 7vw, 88px);
+      letter-spacing: -.015em;
+      line-height: .98;
+      text-transform: uppercase;
+    }
+
+    .quote cite {
+      color: var(--orange);
+      font-size: 9px;
+    }
+
+    .quote-scribble {
+      display: block;
+      width: fit-content;
+      margin: 30px auto 0;
+      padding: 5px 10px;
+      border: 1px solid var(--night);
+      font-family: var(--display);
+      font-size: 12px;
+      transform: rotate(-4deg);
+    }
+
+    .faq-grid {
+      grid-template-columns: .75fr 1.25fr;
+      gap: clamp(45px, 8vw, 120px);
+    }
+
+    .faq-intro h2 {
+      font-family: var(--display);
+      font-size: clamp(46px, 5vw, 65px);
+      line-height: .98;
+    }
+
+    .faq-intro p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .faq-list {
+      border-top: 2px solid var(--night);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--night);
+    }
+
+    .faq-question {
+      min-height: 76px;
+      font-family: var(--display);
+      font-size: 21px;
+      text-transform: uppercase;
+    }
+
+    .faq-icon {
+      border: 2px solid var(--night);
+      border-radius: 0;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .faq-question[aria-expanded="true"] .faq-icon {
+      background: var(--acid);
+      transform: rotate(45deg);
+    }
+
+    .faq-icon::before,
+    .faq-icon::after {
+      background: var(--night);
+    }
+
+    .faq-answer p {
+      color: #514c43;
+      font-size: 12px;
+    }
+
+    .closing {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(100px, 13vw, 165px) 0;
+      background: var(--orange);
+      color: var(--night);
+    }
+
+    .closing::before {
+      top: -260px;
+      width: 630px;
+      height: 630px;
+      border: 2px solid rgba(25, 24, 22, .25);
+      box-shadow: 0 0 0 35px rgba(25, 24, 22, .04), 0 0 0 78px rgba(25, 24, 22, .03);
+      animation: orbit-slow 50s linear infinite reverse;
+    }
+
+    .closing .eyebrow {
+      color: var(--night);
+    }
+
+    .closing .eyebrow::before {
+      background: var(--acid);
+    }
+
+    .closing h2 {
+      font-family: var(--display);
+      font-size: clamp(58px, 9.2vw, 116px);
+      line-height: .9;
+    }
+
+    .closing p {
+      color: rgba(25, 24, 22, .75);
+      font-size: 13px;
+    }
+
+    .closing .button {
+      border-color: var(--night);
+      background: var(--acid);
+      box-shadow: 5px 5px 0 var(--night);
+      color: var(--night);
+    }
+
+    .closing .button:hover {
+      background: var(--cream);
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      padding: 55px 0 25px;
+      background: var(--night);
+      color: var(--cream);
+    }
+
+    .footer-brand .brand-mark {
+      border-color: var(--acid);
+      background: var(--acid);
+      color: var(--night);
+    }
+
+    .footer-brand p {
+      color: rgba(241, 235, 220, .62);
+      font-size: 11px;
+    }
+
+    .footer-links a {
+      color: rgba(241, 235, 220, .72);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .footer-links a:hover {
+      color: var(--acid);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(241, 235, 220, .2);
+      color: rgba(241, 235, 220, .48);
+    }
+
+    .modal {
+      z-index: 35;
+      background: rgba(10, 10, 9, .8);
+      backdrop-filter: blur(7px);
+    }
+
+    .modal-panel {
+      border: 2px solid var(--night);
+      background: var(--cream);
+      box-shadow: 10px 10px 0 var(--acid);
+    }
+
+    .modal-close {
+      border: 2px solid var(--night);
+      border-radius: 0;
+      background: var(--acid);
+    }
+
+    .modal-panel h2 {
+      font-family: var(--display);
+      font-size: 50px;
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .modal-panel .eyebrow {
+      color: var(--orange);
+    }
+
+    .modal-intro {
+      color: #514c43;
+    }
+
+    .field label {
+      color: var(--night);
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .field input,
+    .field select {
+      min-height: 48px;
+      border: 1px solid rgba(25, 24, 22, .5);
+      background: #faf7ed;
+      color: var(--night);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--orange);
+      outline: 2px solid rgba(240, 78, 25, .18);
+    }
+
+    .form-note {
+      color: #514c43;
+    }
+
+    .form-message {
+      color: #9c2c0d;
+    }
+
+    .experience-rail {
+      position: fixed;
+      z-index: 18;
+      right: 17px;
+      bottom: 22px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .rail-button {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border: 2px solid var(--night);
+      background: var(--cream);
+      box-shadow: 3px 3px 0 var(--night);
+      color: var(--night);
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .rail-button:hover,
+    .rail-button[aria-pressed="true"] {
+      background: var(--acid);
+      transform: translate(-2px, -2px);
+    }
+
+    .rail-button:disabled {
+      cursor: not-allowed;
+      opacity: .6;
+    }
+
+    .rail-button svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .toast {
+      position: fixed;
+      z-index: 40;
+      right: 78px;
+      bottom: 24px;
+      max-width: min(370px, calc(100vw - 110px));
+      padding: 13px 17px;
+      border: 2px solid var(--night);
+      background: var(--acid);
+      box-shadow: 4px 4px 0 var(--night);
+      color: var(--night);
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity .2s ease, transform .2s var(--street-ease);
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cinema {
+      position: fixed;
+      z-index: 60;
+      inset: 0;
+      display: grid;
+      visibility: hidden;
+      place-items: center;
+      overflow: hidden;
+      background: var(--night);
+      color: var(--cream);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+
+    .cinema.is-playing {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cinema::before,
+    .cinema::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+    }
+
+    .cinema::before {
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(240, 78, 25, .13), transparent 44%),
+        repeating-linear-gradient(0deg, transparent 0 5px, rgba(241, 235, 220, .035) 6px, transparent 7px);
+      animation: cinema-flicker 2.8s steps(2) both;
+    }
+
+    .cinema::after {
+      border: 1px solid rgba(215, 244, 74, .4);
+      inset: 24px;
+      animation: cinema-frame 2.8s var(--street-ease) both;
+    }
+
+    .cinema-scan {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 2px;
+      background: var(--acid);
+      box-shadow: 0 0 28px rgba(215, 244, 74, .85);
+      animation: scan-down 2.7s ease-in-out both;
+    }
+
+    .cinema-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      justify-items: center;
+      width: min(820px, calc(100% - 50px));
+      text-align: center;
+    }
+
+    .cinema-kicker {
+      margin-bottom: 17px;
+      color: var(--acid);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .24em;
+      opacity: 0;
+      text-transform: uppercase;
+      animation: cinema-in .5s .1s ease forwards;
+    }
+
+    .cinema-word {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(76px, 17vw, 180px);
+      letter-spacing: -.03em;
+      line-height: .78;
+      opacity: 0;
+      text-transform: uppercase;
+      transform: translateY(35px) skewY(4deg);
+      animation: cinema-word .62s var(--street-ease) forwards;
+    }
+
+    .cinema-word--one {
+      color: var(--cream);
+      animation-delay: .2s;
+    }
+
+    .cinema-word--two {
+      color: var(--orange);
+      animation-delay: .52s;
+    }
+
+    .cinema-word--three {
+      color: var(--acid);
+      animation-delay: .84s;
+    }
+
+    .cinema-caption {
+      margin: 22px 0 0;
+      color: rgba(241, 235, 220, .7);
+      font-size: 11px;
+      letter-spacing: .12em;
+      opacity: 0;
+      text-transform: uppercase;
+      animation: cinema-in .5s 1.2s ease forwards;
+    }
+
+    .cinema-enter {
+      margin-top: 21px;
+      padding: 9px 0;
+      border: 0;
+      border-bottom: 1px solid var(--acid);
+      background: transparent;
+      color: var(--acid);
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      opacity: 0;
+      text-transform: uppercase;
+      animation: cinema-in .45s 1.35s ease forwards;
+    }
+
+    .cinema-enter span {
+      display: inline-block;
+      margin-left: 5px;
+      transition: transform .2s ease;
+    }
+
+    .cinema-enter:hover span {
+      transform: translate(3px, -3px);
+    }
+
+    .cinema-counter {
+      position: absolute;
+      right: 45px;
+      bottom: 38px;
+      color: rgba(241, 235, 220, .48);
+      font-family: var(--display);
+      font-size: 13px;
+      letter-spacing: .1em;
+    }
+
+    .has-js [data-reveal] {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s var(--street-ease), transform .75s var(--street-ease);
+    }
+
+    .has-js [data-reveal].is-revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .has-js .craft-step[data-reveal].is-revealed.is-active {
+      transform: translateY(-8px);
+    }
+
+    .motion-paused *,
+    .motion-paused *::before,
+    .motion-paused *::after {
+      animation-play-state: paused !important;
+      scroll-behavior: auto !important;
+      transition-duration: .01ms !important;
+    }
+
+    .low-stim *,
+    .low-stim *::before,
+    .low-stim *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+
+    @keyframes sticker-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes orbit-slow {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes stamp-bob {
+      0%,
+      100% {
+        margin-top: 0;
+      }
+
+      50% {
+        margin-top: -9px;
+      }
+    }
+
+    @keyframes slice-pop {
+      from {
+        opacity: 0;
+        transform: scale(.2) rotate(-20deg);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1) rotate(16deg);
+      }
+    }
+
+    @keyframes cinema-flicker {
+      0%,
+      100% {
+        opacity: .3;
+      }
+
+      35%,
+      40% {
+        opacity: .85;
+      }
+
+      70% {
+        opacity: .48;
+      }
+    }
+
+    @keyframes cinema-frame {
+      from {
+        inset: 50%;
+        opacity: 0;
+      }
+
+      to {
+        inset: 24px;
+        opacity: 1;
+      }
+    }
+
+    @keyframes scan-down {
+      from {
+        transform: translateY(-4px);
+      }
+
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    @keyframes cinema-in {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes cinema-word {
+      0% {
+        opacity: 0;
+        transform: translateY(35px) skewY(4deg);
+      }
+
+      70% {
+        opacity: 1;
+        transform: translateY(-4px) skewY(-1deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) skewY(0);
+      }
+    }
+
+    @media (max-width: 1050px) {
+      .hero-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      h1 {
+        font-size: clamp(68px, 9.5vw, 105px);
+      }
+
+      .hero-visual {
+        min-height: 450px;
+      }
+
+      .gathering-grid {
+        gap: 55px;
+      }
+
+      .share-card {
+        min-height: 355px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      html {
+        scroll-padding-top: 74px;
+      }
+
+      .announcement {
+        min-height: 30px;
+        gap: 7px;
+        font-size: 7px;
+        letter-spacing: .12em;
+      }
+
+      .nav-shell,
+      .container,
+      .hero-inner {
+        width: min(100% - 40px, var(--content));
+      }
+
+      .nav-shell {
+        min-height: 70px;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+      }
+
+      .brand-name {
+        font-size: 17px;
+      }
+
+      .nav-order {
+        min-height: 39px;
+        margin-left: auto;
+        margin-right: 10px;
+        padding: 0 11px;
+        font-size: 8px;
+      }
+
+      .nav-links {
+        top: calc(100% + 1px);
+        background: var(--night);
+      }
+
+      .nav-links li {
+        border-bottom: 1px solid rgba(241, 235, 220, .15);
+      }
+
+      .nav-links a {
+        color: var(--cream);
+        font-size: 12px;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .hero {
+        min-height: auto;
+        background-image:
+          linear-gradient(180deg, rgba(23, 23, 21, .99) 0%, rgba(23, 23, 21, .93) 48%, rgba(23, 23, 21, .43) 100%),
+          repeating-linear-gradient(135deg, transparent 0, transparent 34px, rgba(241, 235, 220, .035) 35px, transparent 36px);
+      }
+
+      .hero-inner {
+        min-height: 0;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 54px 0 52px;
+      }
+
+      .hero-copy {
+        padding: 0;
+      }
+
+      h1 {
+        max-width: 620px;
+        font-size: clamp(70px, 16vw, 112px);
+      }
+
+      .hero-description {
+        max-width: 490px;
+        font-size: 13px;
+      }
+
+      .hero-note {
+        margin-top: 23px;
+      }
+
+      .hero-visual {
+        width: min(100%, 590px);
+        min-height: min(105vw, 470px);
+        margin: 0 auto;
+      }
+
+      .hero-photo {
+        inset: 5% 5% 4% 5%;
+      }
+
+      .round-stamp {
+        top: 8px;
+        right: 0;
+        width: 102px;
+        height: 102px;
+      }
+
+      .round-stamp span {
+        font-size: 15px;
+      }
+
+      .hero-scribble--two {
+        left: -5%;
+      }
+
+      .hero-index {
+        right: 1px;
+      }
+
+      .ticker-track {
+        gap: 22px;
+        padding: 12px 0;
+      }
+
+      .ticker-item {
+        gap: 22px;
+        font-size: 15px;
+      }
+
+      .section {
+        padding: 82px 0;
+      }
+
+      .section-heading {
+        margin-bottom: 42px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(47px, 11vw, 70px);
+      }
+
+      .story-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .story-image-wrap {
+        min-height: min(116vw, 510px);
+      }
+
+      .story-copy h2 {
+        font-size: clamp(48px, 11vw, 70px);
+      }
+
+      .values {
+        margin-top: 53px;
+      }
+
+      .value {
+        min-height: 176px;
+        padding: 20px 14px 0 0;
+      }
+
+      .value + .value {
+        padding-left: 14px;
+      }
+
+      .value h3 {
+        font-size: 19px;
+      }
+
+      .value p {
+        font-size: 10px;
+      }
+
+      .craft-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .craft-step {
+        min-height: 315px;
+        padding: 22px 14px 22px 0;
+      }
+
+      .craft-step + .craft-step {
+        padding-left: 14px;
+      }
+
+      .craft-step:nth-child(3) {
+        padding-left: 0;
+        border-top: 1px solid rgba(241, 235, 220, .34);
+        border-left: 0;
+      }
+
+      .craft-step:nth-child(4) {
+        border-top: 1px solid rgba(241, 235, 220, .34);
+      }
+
+      .craft-step h3 {
+        font-size: 21px;
+      }
+
+      .craft-step p {
+        font-size: 10px;
+      }
+
+      .ingredient-band {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-top: 42px;
+        padding: 27px 0;
+      }
+
+      .ingredient-band h3 {
+        font-size: 31px;
+      }
+
+      .ritual-controls {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .gathering-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .gathering-copy h2 {
+        font-size: clamp(49px, 11vw, 72px);
+      }
+
+      .share-card {
+        width: min(100%, 520px);
+        min-height: 340px;
+        margin: 0 auto;
+      }
+
+      .share-card-number span {
+        font-size: clamp(105px, 24vw, 155px);
+      }
+
+      .product-card {
+        grid-template-columns: 1fr;
+      }
+
+      .product-photo,
+      .product-photo img {
+        min-height: min(88vw, 430px);
+        max-height: 500px;
+      }
+
+      .product-copy {
+        padding: 32px 26px;
+      }
+
+      .product-copy h3 {
+        font-size: clamp(45px, 11vw, 62px);
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .gallery-card--wide {
+        grid-column: auto;
+        flex-direction: column;
+      }
+
+      .gallery-card--wide .gallery-image {
+        flex: auto;
+        min-height: 250px;
+      }
+
+      .gallery-card--wide .gallery-caption {
+        width: auto;
+        padding: 21px 22px 23px;
+      }
+
+      .gallery-card--wide .gallery-caption strong {
+        font-size: 30px;
+      }
+
+      .gallery-cut-link {
+        margin-top: 30px;
+        font-size: 9px;
+      }
+
+      .cut-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .cut-scene {
+        min-height: 345px;
+      }
+
+      .cut-whole-loaf {
+        top: 16%;
+        left: -9%;
+        width: 120%;
+        height: 75%;
+      }
+
+      .cut-cross-section {
+        right: 3%;
+        bottom: 7%;
+        width: clamp(150px, 39vw, 215px);
+        max-width: 42%;
+      }
+
+      .cut-knife {
+        top: 14%;
+        width: clamp(120px, 33vw, 165px);
+      }
+
+      .cut-copy h3 {
+        font-size: clamp(42px, 10vw, 57px);
+      }
+
+      .quote {
+        padding: 86px 0;
+      }
+
+      .quote blockquote {
+        font-size: clamp(43px, 10vw, 64px);
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .faq-intro h2 {
+        font-size: clamp(48px, 10vw, 66px);
+      }
+
+      .faq-question {
+        min-height: 67px;
+        font-size: 18px;
+      }
+
+      .closing {
+        padding: 86px 0;
+      }
+
+      .closing h2 {
+        font-size: clamp(60px, 13vw, 91px);
+      }
+
+      .footer-main {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .footer-links {
+        flex-wrap: wrap;
+        gap: 15px 20px;
+      }
+
+      .experience-rail {
+        right: 10px;
+        bottom: 12px;
+        gap: 6px;
+      }
+
+      .rail-button {
+        width: 38px;
+        height: 38px;
+      }
+
+      .toast {
+        right: 59px;
+        bottom: 13px;
+        max-width: calc(100vw - 80px);
+      }
+
+      .cinema::after {
+        inset: 12px;
+      }
+
+      .cinema-counter {
+        right: 25px;
+        bottom: 25px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .announcement {
+        font-size: 6px;
+      }
+
+      .nav-order {
+        max-width: 112px;
+        padding: 0 8px;
+        font-size: 7px;
+        letter-spacing: .04em;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .hero-actions .button {
+        width: fit-content;
+        min-height: 44px;
+        padding: 0 15px;
+        font-size: 9px;
+      }
+
+      .hero-visual {
+        min-height: 380px;
+      }
+
+      .hero-scribble--two {
+        left: -8%;
+      }
+
+      .story-image-note {
+        width: 195px;
+        min-height: 138px;
+        padding: 18px;
+      }
+
+      .story-image-note strong {
+        font-size: 23px;
+      }
+
+      .values {
+        grid-template-columns: 1fr;
+      }
+
+      .value,
+      .value + .value {
+        min-height: 0;
+        padding: 17px 0;
+        border-bottom: 1px solid var(--night);
+        border-left: 0;
+      }
+
+      .value-number {
+        display: inline-block;
+        width: 38px;
+        margin: 0;
+        vertical-align: middle;
+      }
+
+      .value h3 {
+        display: inline-block;
+        margin: 0;
+        vertical-align: middle;
+      }
+
+      .value p {
+        margin: 7px 0 0 38px;
+      }
+
+      .craft-step {
+        min-height: 348px;
+      }
+
+      .craft-step h3 {
+        font-size: 18px;
+      }
+
+      .guest-picker {
+        gap: 12px;
+      }
+
+      .share-card {
+        min-height: 310px;
+        padding: 24px;
+      }
+
+      .share-card-stamp {
+        right: 14px;
+        bottom: 16px;
+        width: 70px;
+        height: 70px;
+        font-size: 13px;
+      }
+
+      .product-footer {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .cut-scene {
+        min-height: 300px;
+      }
+
+      .cut-scene-tag {
+        bottom: 11px;
+        left: 12px;
+        font-size: 7px;
+      }
+
+      .cut-cross-section {
+        width: 40vw;
+        max-width: 42%;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .holiday-section-star {
+      position: absolute;
+      z-index: 2;
+      top: 24px;
+      right: clamp(18px, 5vw, 72px);
+      color: var(--holiday-gold);
+      font-size: 34px;
+      line-height: 1;
+      text-shadow: 3px 3px 0 var(--holiday-berry);
+      transform: rotate(12deg);
+      animation: holiday-star-twinkle 3s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes holiday-star-twinkle {
+      0%, 100% {
+        opacity: .68;
+        transform: rotate(12deg) scale(.92);
+      }
+
+      50% {
+        opacity: 1;
+        transform: rotate(-8deg) scale(1.12);
+      }
+    }
+
+    .ticker {
+      border-color: var(--holiday-berry);
+      background: var(--holiday-pine);
+    }
+
+    .ticker-item {
+      color: var(--cream);
+    }
+
+    .ticker-item::after {
+      color: var(--holiday-gold);
+    }
+
+    .story::after {
+      border-color: var(--holiday-pine);
+    }
+
+    .story .eyebrow::after,
+    .craft .eyebrow::after,
+    .gathering .eyebrow::after,
+    .product .section-heading .eyebrow::after,
+    .product-copy .eyebrow::after,
+    .pan-gallery .eyebrow::after,
+    .cut-studio .eyebrow::after,
+    #preguntas .eyebrow::after {
+      display: inline-block;
+      margin-left: 6px;
+      content: "✦";
+      font-size: 12px;
+    }
+
+    .story .eyebrow::after,
+    .product-copy .eyebrow::after,
+    .pan-gallery .eyebrow::after {
+      color: var(--holiday-berry);
+    }
+
+    .craft .eyebrow::after,
+    .product .section-heading .eyebrow::after,
+    .cut-studio .eyebrow::after {
+      color: var(--holiday-gold);
+    }
+
+    .gathering .eyebrow::after,
+    #preguntas .eyebrow::after {
+      color: var(--holiday-pine);
+    }
+
+    .story-image-note {
+      background: var(--holiday-berry);
+      color: var(--cream);
+    }
+
+    .story-copy h2 em {
+      color: var(--holiday-pine);
+    }
+
+    .value-number {
+      color: var(--holiday-berry);
+    }
+
+    .value:nth-child(2) .value-number {
+      color: var(--holiday-pine);
+    }
+
+    .value:nth-child(3) .value-number {
+      color: #94701b;
+    }
+
+    .craft::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--holiday-berry) 0 34px,
+        var(--holiday-gold) 34px 68px,
+        var(--holiday-pine) 68px 102px
+      );
+      content: "";
+      pointer-events: none;
+    }
+
+    .ingredient-band h3 em {
+      color: var(--holiday-gold);
+    }
+
+    .gathering::before {
+      position: absolute;
+      z-index: 0;
+      top: 20px;
+      left: 5%;
+      color: var(--holiday-pine);
+      content: "✦";
+      font-size: 54px;
+      opacity: .7;
+      transform: rotate(-12deg);
+      pointer-events: none;
+    }
+
+    .gathering::after {
+      border-color: rgba(32, 88, 60, .4);
+    }
+
+    .guest-stepper {
+      background: var(--holiday-pine);
+      color: var(--cream);
+    }
+
+    .guest-stepper:hover {
+      background: var(--holiday-berry);
+    }
+
+    .share-card-stamp {
+      background: var(--holiday-berry);
+      color: var(--cream);
+    }
+
+    .product::after {
+      position: absolute;
+      z-index: 0;
+      top: 25px;
+      right: 16%;
+      width: 38px;
+      height: 44px;
+      border: 2px solid var(--holiday-gold);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 37% 30%, rgba(255, 255, 255, .72), transparent 19%),
+        radial-gradient(circle at 38% 30%, #e96d63, var(--holiday-berry) 68%, #78272e);
+      box-shadow: 0 -16px 0 -14px var(--holiday-gold), 0 0 18px rgba(233, 186, 72, .24);
+      content: "";
+      transform: rotate(12deg);
+      pointer-events: none;
+    }
+
+    .product-card {
+      box-shadow: 12px 12px 0 var(--holiday-berry);
+    }
+
+    .product-card:hover {
+      box-shadow: 17px 17px 0 var(--holiday-pine);
+    }
+
+    .product-photo-label {
+      background: var(--holiday-berry);
+      color: var(--cream);
+    }
+
+    .product-copy h3 em {
+      color: var(--holiday-pine);
+    }
+
+    .tasting-notes li:nth-child(3n + 1) {
+      background: var(--holiday-pine);
+      color: var(--cream);
+    }
+
+    .tasting-notes li:nth-child(3n + 2) {
+      background: var(--holiday-berry);
+      color: var(--cream);
+    }
+
+    .tasting-notes li:nth-child(3n) {
+      background: var(--holiday-gold);
+      color: var(--night);
+    }
+
+    .pan-gallery {
+      background-image:
+        radial-gradient(rgba(25, 24, 22, .1) .8px, transparent .8px),
+        repeating-linear-gradient(135deg, transparent 0 38px, rgba(189, 48, 57, .035) 38px 40px);
+    }
+
+    .gallery-card:hover {
+      box-shadow: 11px 11px 0 var(--holiday-pine);
+    }
+
+    .gallery-card:nth-child(3n + 1) .gallery-image-index {
+      background: var(--holiday-berry);
+      color: var(--cream);
+    }
+
+    .gallery-card:nth-child(3n + 2) .gallery-image-index {
+      background: var(--holiday-pine);
+      color: var(--cream);
+    }
+
+    .gallery-card:nth-child(3n) .gallery-image-index {
+      background: var(--holiday-gold);
+      color: var(--night);
+    }
+
+    .gallery-stage {
+      color: var(--holiday-berry);
+    }
+
+    .cut-studio {
+      background: var(--holiday-pine);
+    }
+
+    .cut-heading h2 em {
+      color: var(--holiday-gold);
+    }
+
+    .quote {
+      background: var(--holiday-berry);
+      color: var(--cream);
+    }
+
+    .quote-mark,
+    .quote cite {
+      color: var(--holiday-gold);
+    }
+
+    .quote-scribble {
+      border-color: var(--cream);
+    }
+
+    #preguntas .eyebrow::after {
+      color: var(--holiday-berry);
+    }
+
+    .faq-list {
+      border-color: var(--holiday-pine);
+    }
+
+    .faq-item {
+      border-color: rgba(32, 88, 60, .55);
+    }
+
+    .faq-question[aria-expanded="true"] .faq-icon {
+      background: var(--holiday-berry);
+    }
+
+    .faq-question[aria-expanded="true"] .faq-icon::before,
+    .faq-question[aria-expanded="true"] .faq-icon::after {
+      background: var(--cream);
+    }
+
+    .closing {
+      border-top: 6px solid var(--holiday-berry);
+      background: var(--holiday-pine);
+      color: var(--cream);
+    }
+
+    .closing .eyebrow,
+    .closing p {
+      color: rgba(241, 235, 220, .86);
+    }
+
+    .closing .eyebrow::before {
+      background: var(--holiday-gold);
+    }
+
+    .closing .button {
+      border-color: var(--night);
+      background: var(--holiday-gold);
+      box-shadow: 5px 5px 0 var(--holiday-berry);
+      color: var(--night);
+    }
+
+    .closing .button:hover {
+      background: var(--cream);
+    }
+
+    .site-footer {
+      border-top: 5px solid var(--holiday-gold);
+    }
+
+    .footer-brand .brand-mark {
+      border-color: var(--holiday-gold);
+      background: var(--holiday-berry);
+      color: var(--cream);
+    }
+
+    .footer-links a:hover {
+      color: var(--holiday-gold);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .cinema,
+      .cinema::before,
+      .cinema::after,
+      .cinema-word,
+      .cinema-kicker,
+      .cinema-caption,
+      .cinema-enter,
+      .cinema-scan,
+      .hero *,
+      .ticker-track,
+      .announcement-dot {
+        animation: none !important;
+      }
+
+      .has-js [data-reveal] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .has-js .craft-step[data-reveal].is-revealed.is-active {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cinema" id="cinema" aria-hidden="true">
+    <div class="cinema-scan" aria-hidden="true"></div>
+    <div class="cinema-content">
+      <p class="cinema-kicker">Nombre de marca presenta</p>
+      <p class="cinema-word cinema-word--one">MASA.</p>
+      <p class="cinema-word cinema-word--two">FUEGO.</p>
+      <p class="cinema-word cinema-word--three">REUNIÓN.</p>
+      <p class="cinema-caption">Un pan. Una mesa. Toda la gente.</p>
+      <button class="cinema-enter" id="cinema-enter" type="button" tabindex="-1">
+        Saltar intro <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+    <span class="cinema-counter" id="cinema-counter" aria-hidden="true">00:03</span>
+  </div>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="progress-meter" aria-hidden="true"><span id="page-progress"></span></div>
+  <div class="announcement">
+    <span>HECHO CON LAS MANOS</span>
+    <span class="announcement-dot" aria-hidden="true">✳</span>
+    <span>NAVIDAD VENEZOLANA</span>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Navegación principal">
+      <a class="brand" href="#inicio" aria-label="Nombre de marca, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M4 15.5c0-4.3 3.6-8 8-8s8 3.7 8 8v2H4v-2Z"/>
+            <path d="M8.2 11.6 7.4 14M12 10.4v3.1m3.8-1.9.8 2.4M3 20h18"/>
+          </svg>
+        </span>
+        <span class="brand-name">Nombre de marca<small>Pan de jamón artesanal</small></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#historia">La vuelta</a></li>
+        <li><a href="#oficio">El taller</a></li>
+        <li><a href="#mesa">La mesa</a></li>
+        <li><a href="#galeria">La galería</a></li>
+        <li><a href="#preguntas">Dudas</a></li>
+      </ul>
+
+      <button class="nav-order" type="button" data-open-order>
+        Poner en la mesa
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="holiday-lights" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Navidad venezolana. Pan de jamón hecho para juntarnos.</p>
+          <h1 id="hero-title" tabindex="-1">EL PAN QUE ARMA <em>LA REUNIÓN.</em></h1>
+          <p class="hero-description">
+            Masa suave, jamón, aceitunas y pasas. Una receta venezolana con
+            oficio y calle, hecha sin apuro para que siempre haya sitio para
+            alguien más en la mesa.
+          </p>
+          <div class="hero-actions">
+            <button class="button" type="button" data-open-order>
+              Arma la reunión
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </button>
+            <a class="button button--outline" href="#oficio">Mira cómo se hace</a>
+          </div>
+          <div class="hero-note">
+            <span class="hero-note-mark" aria-hidden="true">!</span>
+            <span><strong>Sin producción en serie</strong>Manos presentes en cada vuelta.</span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Cena_Navide%C3%B1a_2013_Pan_de_Jam%C3%B3n_Casero.jpg/960px-Cena_Navide%C3%B1a_2013_Pan_de_Jam%C3%B3n_Casero.jpg" alt="Pan de jamón venezolano casero, recién horneado para una cena navideña" fetchpriority="high">
+            <div class="photo-caption">Que ruede el pan.<span>Una tradición que siempre vuelve</span></div>
+            <a class="photo-credit photo-credit--overlay" href="https://commons.wikimedia.org/wiki/File:Cena_Navide%C3%B1a_2013_Pan_de_Jam%C3%B3n_Casero.jpg" target="_blank" rel="noopener noreferrer">Foto: Azuajel · CC BY-SA 3.0</a>
+          </div>
+          <div class="round-stamp" aria-label="Tradición venezolana">
+            <span>HECHO PA' COMPARTIR<small>VENEZUELA EN CADA VUELTA</small></span>
+          </div>
+          <span class="hero-index" aria-hidden="true">001 / PAN CON CALLE</span>
+          <span class="hero-scribble hero-scribble--one" aria-hidden="true">¡PÁSALO!</span>
+          <span class="hero-scribble hero-scribble--two" aria-hidden="true">HECHO A MANO</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Tradición, paciencia y sabor">
+      <div class="ticker-track" aria-hidden="true">
+        <span class="ticker-item">Diciembre suena a gaita</span>
+        <span class="ticker-item">Hallaca y pan de jamón al centro</span>
+        <span class="ticker-item">Una silla más para la cena</span>
+        <span class="ticker-item">La Navidad se comparte en familia</span>
+        <span class="ticker-item">Diciembre suena a gaita</span>
+        <span class="ticker-item">Hallaca y pan de jamón al centro</span>
+        <span class="ticker-item">Una silla más para la cena</span>
+        <span class="ticker-item">La Navidad se comparte en familia</span>
+      </div>
+    </div>
+
+    <section class="section story" id="historia" aria-labelledby="story-title">
+      <span class="holiday-section-star" aria-hidden="true">✦</span>
+      <div class="container story-grid">
+        <div class="story-image-wrap">
+          <div class="story-image">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Elaboraci%C3%B3n_de_pan_de_jam%C3%B3n_2.jpg/960px-Elaboraci%C3%B3n_de_pan_de_jam%C3%B3n_2.jpg" alt="Relleno de pan de jamón venezolano: jamón y pasas sobre la masa" loading="lazy">
+            <a class="photo-credit photo-credit--overlay" href="https://commons.wikimedia.org/wiki/File:Elaboraci%C3%B3n_de_pan_de_jam%C3%B3n_2.jpg" target="_blank" rel="noopener noreferrer">Foto: Libny de Romero · CC BY-SA 3.0</a>
+          </div>
+          <div class="story-image-note">
+            <strong>Una receta navideña que pasa de mano en mano.</strong>
+            <span>Tradición venezolana de diciembre</span>
+          </div>
+        </div>
+        <div class="story-copy">
+          <p class="eyebrow">Una tradición que vuelve cada diciembre</p>
+          <h2 id="story-title">No es solo pan.<br>Es <em>quién llega.</em></h2>
+          <p>
+            El pan de jamón aparece y cambia el plan: alguien arrima una silla,
+            alguien corta otra rebanada y la sobremesa se alarga. Esa es la
+            parte que más nos importa.
+          </p>
+          <p>
+            Lo hacemos como nos enseñaron: con paciencia, con relleno generoso
+            y con respeto por la receta venezolana. Sin atajos en la masa.
+            Sin olvidar nunca para quién se hornea.
+          </p>
+          <div class="signature">
+            <span class="signature-line" aria-hidden="true"></span>
+            <span>Hecho en comunidad, vuelta a vuelta</span>
+          </div>
+        </div>
+      </div>
+      <div class="container values" aria-label="Nuestros valores">
+        <article class="value">
+          <span class="value-number">01</span>
+          <h3>Raíz, no pose</h3>
+          <p>La receta es venezolana y el sabor se defiende con cada vuelta.</p>
+        </article>
+        <article class="value">
+          <span class="value-number">02</span>
+          <h3>Tiempo de verdad</h3>
+          <p>La masa reposa. Las manos trabajan. El horno hace lo suyo.</p>
+        </article>
+        <article class="value">
+          <span class="value-number">03</span>
+          <h3>Silla pa' uno más</h3>
+          <p>Se corta al centro y se reparte. La mesa siempre puede crecer.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section craft" id="oficio" aria-labelledby="craft-title">
+      <span class="holiday-section-star" aria-hidden="true">✦</span>
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">El taller, en modo diciembre</p>
+          <h2 id="craft-title">La vuelta empieza <em>mucho antes.</em></h2>
+          <p>
+            Dale una vuelta a cada momento del proceso. Lo artesanal no es pose:
+            es respetar cada etapa hasta que el pan salga dorado.
+          </p>
+        </div>
+        <div class="craft-grid">
+          <article class="craft-step">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M5 22c1-5 4-8 11-8s10 3 11 8v4H5v-4Z"/>
+              <path d="M9 13c1-3 3-4 7-4s6 1 7 4M8 6l3 2m5-5v4m5-2-2 3"/>
+            </svg>
+            <small>Paso uno</small>
+            <h3>Se amasa con calma</h3>
+            <p>Harina, levadura y manos: se trabaja hasta quedar suave, elástica y lista para crecer.</p>
+            <button class="ritual-step-button" type="button" data-ritual-step="0" aria-pressed="false">Ver este momento <span aria-hidden="true">↗</span></button>
+          </article>
+          <article class="craft-step">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <circle cx="16" cy="16" r="11"/>
+              <path d="M16 9v7l5 3M7 5l-3 4m21-4 3 4"/>
+            </svg>
+            <small>Paso dos</small>
+            <h3>La masa respira</h3>
+            <p>Se deja reposar. El tiempo le da cuerpo y suavidad; aquí no hay reloj que mande.</p>
+            <button class="ritual-step-button" type="button" data-ritual-step="1" aria-pressed="false">Ver este momento <span aria-hidden="true">↗</span></button>
+          </article>
+          <article class="craft-step">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M5 23h22M7 19l4-8 5 5 4-7 5 10"/>
+              <path d="M8 26v2m16-2v2"/>
+            </svg>
+            <small>Paso tres</small>
+            <h3>Relleno sin tacañería</h3>
+            <p>Jamón, aceitunas y pasas se reparten parejo para que cada rebanada tenga su historia.</p>
+            <button class="ritual-step-button" type="button" data-ritual-step="2" aria-pressed="false">Ver este momento <span aria-hidden="true">↗</span></button>
+          </article>
+          <article class="craft-step">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M6 22h20v5H6zM8 22V9h16v13M12 16h8"/>
+              <path d="M11 5v2m5-4v3m5-1v2"/>
+            </svg>
+            <small>Paso cuatro</small>
+            <h3>Fuego y paciencia</h3>
+            <p>El horno dora la corteza. La cocina huele a casa. Ya casi se arma la reunión.</p>
+            <button class="ritual-step-button" type="button" data-ritual-step="3" aria-pressed="false">Ver este momento <span aria-hidden="true">↗</span></button>
+          </article>
+        </div>
+        <div class="ingredient-band">
+          <h3>Clásicos de diciembre.<br><em>Sin perder la esencia.</em></h3>
+          <p>
+            Harina, levadura, mantequilla y un toque de dulzor forman una masa
+            tierna. Por dentro, jamón, aceitunas y pasas encuentran su lugar en
+            el equilibrio de sabores que define al pan de jamón venezolano.
+          </p>
+        </div>
+        <div class="ritual-controls">
+          <div class="ritual-status-wrap">
+            <p id="ritual-status" aria-live="polite">Elige un paso y acompaña el proceso.</p>
+            <div class="ritual-progress" aria-hidden="true">
+              <span data-ritual-progress></span>
+              <span data-ritual-progress></span>
+              <span data-ritual-progress></span>
+              <span data-ritual-progress></span>
+            </div>
+          </div>
+          <button class="button button--outline" id="ritual-play" type="button">
+            Recorrer el proceso <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section gathering" id="mesa" aria-labelledby="gathering-title">
+      <span class="holiday-section-star" aria-hidden="true">✦</span>
+      <div class="container gathering-grid">
+        <div class="gathering-copy">
+          <p class="eyebrow">Saca las sillas pa' la cena navideña</p>
+          <h2 id="gathering-title">¿Cuántas personas?<br><em>Que alcance pa' todos.</em></h2>
+          <p>Calcula una cantidad orientativa para compartir. Cada pan rinde alrededor de ocho rebanadas; ajusta según el hambre y lo que más haya en la mesa.</p>
+          <div class="guest-picker">
+            <button class="guest-stepper" id="guest-minus" type="button" aria-label="Restar una persona">−</button>
+            <label class="guest-input-wrap" for="guest-count">
+              <span>GENTE EN LA MESA</span>
+              <input id="guest-count" type="number" min="1" max="48" value="8" inputmode="numeric">
+            </label>
+            <button class="guest-stepper" id="guest-plus" type="button" aria-label="Sumar una persona">+</button>
+          </div>
+          <input class="guest-range" id="guest-range" type="range" min="1" max="48" value="8" aria-label="Número de personas">
+          <div class="guest-range-labels"><span>1 persona</span><span>48 personas</span></div>
+          <p class="gathering-note">Es una estimación, no una regla: las rebanadas varían y siempre se puede compartir con más.</p>
+        </div>
+        <div class="share-card" aria-live="polite" aria-atomic="true">
+          <span class="share-card-kicker">CUENTA RÁPIDA / CENA DE DICIEMBRE</span>
+          <div class="share-card-number"><span id="guest-result">1</span><small id="loaf-label">PAN</small></div>
+          <p id="guest-copy">Un pan para una mesa de 8.</p>
+          <div class="slice-track" id="slice-track" aria-hidden="true"></div>
+          <span class="share-card-stamp" aria-hidden="true">AL<br>CENTRO</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section product" id="clasico" aria-labelledby="product-title">
+      <span class="holiday-section-star" aria-hidden="true">✦</span>
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">El clásico de la mesa navideña</p>
+          <h2 id="product-title">Pan de jamón.<br><em>Sin darle tanta vuelta.</em></h2>
+          <p>
+            Dorado por fuera, suave al cortar y lleno de contrastes por dentro.
+            El clásico que ocupa su lugar en cualquier celebración.
+          </p>
+        </div>
+        <article class="product-card">
+          <div class="product-photo">
+            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Pan_de_Jam%C3%B3n.jpg/960px-Pan_de_Jam%C3%B3n.jpg" alt="Pan de jamón venezolano entero, dorado y decorado con aceitunas" loading="lazy">
+            <span class="product-photo-label">El clásico de diciembre</span>
+            <a class="photo-credit photo-credit--overlay" href="https://commons.wikimedia.org/wiki/File:Pan_de_Jam%C3%B3n.jpg" target="_blank" rel="noopener noreferrer">Foto: nelson suarez · CC BY-SA 2.0</a>
+          </div>
+          <div class="product-copy">
+            <p class="eyebrow">La receta navideña de siempre</p>
+            <h3>Pan de jamón <em>tradicional</em></h3>
+            <p>
+              Masa suave enrollada a mano, con jamón, aceitunas y pasas en cada
+              vuelta. Un sabor familiar, preparado para servirse al centro y
+              disfrutarse sin prisa.
+            </p>
+            <ul class="tasting-notes" aria-label="Características">
+              <li>Masa tierna</li>
+              <li>Relleno generoso</li>
+              <li>Horneado dorado</li>
+            </ul>
+            <div class="product-footer">
+              <div>
+                <small>Preparado por encargo</small>
+                <strong>Hecho para compartir</strong>
+              </div>
+              <button class="button" type="button" data-open-order aria-label="Encargar pan de jamón tradicional">
+                Encargar
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section pan-gallery" id="galeria" aria-labelledby="gallery-title">
+      <span class="holiday-section-star" aria-hidden="true">✦</span>
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Diciembre, sin filtro</p>
+          <h2 id="gallery-title">De la masa a la <em>mesa navideña.</em></h2>
+          <p>
+            Imágenes de la preparación y el pan terminado. Cada foto enlaza a su
+            fuente y conserva el crédito de quien la tomó.
+          </p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-card gallery-card--wide" data-reveal>
+            <a class="gallery-image" href="https://commons.wikimedia.org/wiki/File:Elaboraci%C3%B3n_de_pan_de_jamon_5.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver fuente de la foto del pan de jamón horneado">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Elaboraci%C3%B3n_de_pan_de_jamon_5.jpg/960px-Elaboraci%C3%B3n_de_pan_de_jamon_5.jpg" alt="Panes de jamón recién horneados, con la corteza dorada" loading="lazy" decoding="async">
+              <span class="gallery-image-index" aria-hidden="true">01</span>
+            </a>
+            <figcaption class="gallery-caption">
+              <span class="gallery-stage">SALE DEL HORNO</span>
+              <strong>Una corteza que ya llama a la mesa.</strong>
+              <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Elaboraci%C3%B3n_de_pan_de_jamon_5.jpg" target="_blank" rel="noopener noreferrer">
+                Foto: Libny de Romero · CC BY-SA 3.0
+              </a>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card" data-reveal>
+            <a class="gallery-image" href="https://commons.wikimedia.org/wiki/File:Elaboraci%C3%B3n_de_pan_de_jam%C3%B3n_3.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver fuente de la foto de panes listos para el horno">
+              <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Elaboraci%C3%B3n_de_pan_de_jam%C3%B3n_3.jpg/960px-Elaboraci%C3%B3n_de_pan_de_jam%C3%B3n_3.jpg" alt="Panes de jamón ya armados y listos para entrar al horno" loading="lazy" decoding="async">
+              <span class="gallery-image-index" aria-hidden="true">02</span>
+            </a>
+            <figcaption class="gallery-caption">
+              <span class="gallery-stage">ANTES DEL CALOR</span>
+              <strong>Enrollado con las manos, vuelta a vuelta.</strong>
+              <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Elaboraci%C3%B3n_de_pan_de_jam%C3%B3n_3.jpg" target="_blank" rel="noopener noreferrer">
+                Foto: Libny de Romero · CC BY-SA 3.0
+              </a>
+            </figcaption>
+          </figure>
+          <figure class="gallery-card" data-reveal>
+            <a class="gallery-image" href="https://commons.wikimedia.org/wiki/File:Gastronomia_Venezolana_Pan_de_Jamon_000.jpg" target="_blank" rel="noopener noreferrer" aria-label="Ver fuente de la foto gastronómica del pan de jamón">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Gastronomia_Venezolana_Pan_de_Jamon_000.jpg" alt="Pan de jamón venezolano presentado como parte de una comida" loading="lazy" decoding="async">
+              <span class="gallery-image-index" aria-hidden="true">03</span>
+            </a>
+            <figcaption class="gallery-caption">
+              <span class="gallery-stage">AL CENTRO</span>
+              <strong>El primer corte y ya se armó la reunión.</strong>
+              <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Gastronomia_Venezolana_Pan_de_Jamon_000.jpg" target="_blank" rel="noopener noreferrer">
+                Foto: Veronidae · CC BY-SA 3.0
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+        <a class="gallery-cut-link" href="#corte">Mira de cerca lo que lleva cada rebanada <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="section cut-studio" id="corte" aria-labelledby="cut-title">
+      <span class="holiday-section-star" aria-hidden="true">✦</span>
+      <div class="container">
+        <div class="section-heading cut-heading">
+          <p class="eyebrow">El primer corte de diciembre</p>
+          <h2 id="cut-title">Una rebanada.<br><em>Todo el cuento.</em></h2>
+          <p>
+            Desliza el cuchillo para descubrir la miga y el relleno; luego
+            toca cada ingrediente para ver qué pone en la mezcla.
+          </p>
+        </div>
+        <div class="cut-grid">
+          <div class="cut-demo">
+            <div class="cut-scene" id="cut-scene" data-active-layer="ham" style="--slice-offset: 34px; --loaf-clip: 17%; --knife-position: 76%; --knife-opacity: 0;">
+              <svg class="cut-whole-loaf" viewBox="0 0 1000 440" role="img" aria-labelledby="whole-loaf-title whole-loaf-description">
+                <title id="whole-loaf-title">Pan de jamón entero</title>
+                <desc id="whole-loaf-description">Ilustración de un pan largo, dorado y decorado con marcas de horneado.</desc>
+                <defs>
+                  <linearGradient id="loaf-crust" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#f8c56d"/>
+                    <stop offset=".48" stop-color="#bd672e"/>
+                    <stop offset="1" stop-color="#78401f"/>
+                  </linearGradient>
+                  <linearGradient id="loaf-highlight" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffe4a0" stop-opacity=".85"/>
+                    <stop offset="1" stop-color="#ffe4a0" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="516" cy="354" rx="405" ry="38" fill="#080807" opacity=".38"/>
+                <path d="M94 285c12-90 70-166 180-193 75-19 142-4 224-8 85-4 153-27 228-10 106 23 173 98 184 211 7 62-29 85-92 85H183c-63 0-98-24-89-85Z" fill="url(#loaf-crust)" stroke="#452515" stroke-width="12"/>
+                <path d="M117 281c14-74 66-133 162-157 75-18 139-2 219-6 79-4 144-24 212-9 87 19 141 75 158 166-91-30-184-43-277-40-145 5-280 54-474 46Z" fill="url(#loaf-highlight)" opacity=".72"/>
+                <path d="M147 294c67-31 125-44 185-39m23-102 42 98m26-98 45 97m31-98 44 97m31-99 44 96m31-99 43 94m32-92 40 86" fill="none" stroke="#6b351b" stroke-linecap="round" stroke-width="17" opacity=".68"/>
+                <path d="M150 274c57-23 119-35 179-31m30-74 35 81m33-82 38 81m35-83 39 80m34-83 40 79m35-82 39 77m34-78 35 73" fill="none" stroke="#ffd88b" stroke-linecap="round" stroke-width="5" opacity=".58"/>
+                <g fill="#f3d9a1" opacity=".9">
+                  <ellipse cx="257" cy="193" rx="6" ry="3" transform="rotate(-25 257 193)"/>
+                  <ellipse cx="329" cy="164" rx="6" ry="3" transform="rotate(18 329 164)"/>
+                  <ellipse cx="417" cy="190" rx="6" ry="3" transform="rotate(-15 417 190)"/>
+                  <ellipse cx="502" cy="152" rx="6" ry="3" transform="rotate(25 502 152)"/>
+                  <ellipse cx="597" cy="179" rx="6" ry="3" transform="rotate(-18 597 179)"/>
+                  <ellipse cx="685" cy="158" rx="6" ry="3" transform="rotate(14 685 158)"/>
+                  <ellipse cx="758" cy="192" rx="6" ry="3" transform="rotate(-27 758 192)"/>
+                </g>
+              </svg>
+              <svg class="cut-knife" viewBox="0 0 260 100" aria-hidden="true">
+                <path d="M15 49h155l77-17-48 38H15c-10 0-16-5-16-11s6-10 16-10Z" fill="#e1e2d9" stroke="#171715" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M15 49v21h55V49" fill="#f04e19" stroke="#171715" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M88 54h57" stroke="#fff" stroke-width="3" opacity=".7"/>
+              </svg>
+              <svg class="cut-cross-section" viewBox="0 0 300 360" role="img" aria-labelledby="slice-title slice-description">
+                <title id="slice-title">Corte transversal del pan de jamón</title>
+                <desc id="slice-description">La miga envuelve capas de jamón, aceitunas verdes y pasas oscuras.</desc>
+                <defs>
+                  <radialGradient id="slice-crust" cx=".35" cy=".25" r=".8">
+                    <stop offset="0" stop-color="#ffe2a0"/>
+                    <stop offset=".72" stop-color="#c47536"/>
+                    <stop offset="1" stop-color="#71381c"/>
+                  </radialGradient>
+                  <radialGradient id="slice-crumb" cx=".36" cy=".3" r=".8">
+                    <stop offset="0" stop-color="#fff5d5"/>
+                    <stop offset="1" stop-color="#e4b979"/>
+                  </radialGradient>
+                  <filter id="slice-shadow" x="-.3" y="-.2" width="1.6" height="1.6">
+                    <feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#080807" flood-opacity=".35"/>
+                  </filter>
+                </defs>
+                <ellipse cx="151" cy="330" rx="111" ry="17" fill="#080807" opacity=".36"/>
+                <g filter="url(#slice-shadow)">
+                  <ellipse cx="150" cy="166" rx="118" ry="144" fill="url(#slice-crust)" stroke="#462414" stroke-width="8"/>
+                  <ellipse class="layer-crumb" cx="150" cy="166" rx="98" ry="123" fill="url(#slice-crumb)" stroke="#fff0ca" stroke-width="4"/>
+                  <path class="layer-ham" d="M74 113c20-35 92-49 133-21 32 21 32 60 4 78-22 14-50 4-49-16 1-13 18-21 29-12 9 8 5 21-4 24m-91-13c-17 18-15 47 7 61 19 12 50 10 69-2" fill="none" stroke="#9e2934" stroke-linecap="round" stroke-width="22"/>
+                  <path class="layer-ham" d="M84 236c-20-18-20-51 1-69 17-15 47-17 64-4" fill="none" stroke="#d75451" stroke-linecap="round" stroke-width="15"/>
+                  <g class="layer-olives" fill="#617943" stroke="#3b4b2d" stroke-width="5">
+                    <ellipse cx="100" cy="92" rx="17" ry="22" transform="rotate(-25 100 92)"/>
+                    <ellipse cx="194" cy="108" rx="17" ry="22" transform="rotate(22 194 108)"/>
+                    <ellipse cx="84" cy="178" rx="17" ry="22" transform="rotate(16 84 178)"/>
+                    <ellipse cx="207" cy="190" rx="17" ry="22" transform="rotate(-18 207 190)"/>
+                    <ellipse cx="135" cy="260" rx="17" ry="22" transform="rotate(8 135 260)"/>
+                    <ellipse cx="181" cy="251" rx="15" ry="20" transform="rotate(-20 181 251)"/>
+                  </g>
+                  <g class="layer-olive-centers" fill="#d7f44a">
+                    <ellipse cx="100" cy="92" rx="5" ry="8" transform="rotate(-25 100 92)"/>
+                    <ellipse cx="194" cy="108" rx="5" ry="8" transform="rotate(22 194 108)"/>
+                    <ellipse cx="84" cy="178" rx="5" ry="8" transform="rotate(16 84 178)"/>
+                    <ellipse cx="207" cy="190" rx="5" ry="8" transform="rotate(-18 207 190)"/>
+                    <ellipse cx="135" cy="260" rx="5" ry="8" transform="rotate(8 135 260)"/>
+                    <ellipse cx="181" cy="251" rx="4" ry="7" transform="rotate(-20 181 251)"/>
+                  </g>
+                  <g class="layer-raisins" fill="#402522" stroke="#291817" stroke-width="3">
+                    <ellipse cx="153" cy="81" rx="11" ry="14" transform="rotate(22 153 81)"/>
+                    <ellipse cx="139" cy="132" rx="10" ry="13" transform="rotate(-13 139 132)"/>
+                    <ellipse cx="174" cy="158" rx="10" ry="13" transform="rotate(17 174 158)"/>
+                    <ellipse cx="111" cy="205" rx="11" ry="14" transform="rotate(-22 111 205)"/>
+                    <ellipse cx="177" cy="218" rx="10" ry="12" transform="rotate(12 177 218)"/>
+                  </g>
+                  <path class="layer-crumb" d="M98 150c8-13 21-16 31-9m40 55c9-8 20-8 28-1M123 226c7 4 15 3 21-2" fill="none" stroke="#fff8e4" stroke-linecap="round" stroke-width="6" opacity=".86"/>
+                </g>
+              </svg>
+              <span class="cut-scene-tag" aria-hidden="true">VISTA DE CERCA / 01</span>
+            </div>
+            <div class="cut-range-wrap">
+              <label class="cut-control-label" for="cut-slider">Desliza para cortar el pan</label>
+              <input id="cut-slider" class="cut-slider" type="range" min="0" max="100" value="72" aria-valuetext="Rebanada descubierta">
+              <div class="cut-range-labels" aria-hidden="true"><span>PAN ENTERO</span><span>PRIMER CORTE</span></div>
+              <output class="cut-output" id="cut-output" for="cut-slider" aria-live="polite">¡Corte listo! Mira todas las capas.</output>
+            </div>
+          </div>
+          <div class="cut-copy">
+            <p class="cut-copy-kicker">EL RELLENO, POR CAPAS</p>
+            <h3>Cada cosa en su <em>sitio.</em></h3>
+            <p class="cut-copy-intro">Toca un ingrediente y encuéntralo en la ilustración.</p>
+            <div class="cut-ingredient-list" role="group" aria-label="Ingredientes del corte">
+              <button class="cut-ingredient is-active" type="button" data-layer-focus="ham" aria-pressed="true">
+                <span class="ingredient-swatch ingredient-swatch--ham" aria-hidden="true"></span>
+                <span><strong>Jamón</strong><small>La capa sabrosa</small></span>
+                <span class="ingredient-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="cut-ingredient" type="button" data-layer-focus="olives" aria-pressed="false">
+                <span class="ingredient-swatch ingredient-swatch--olives" aria-hidden="true"></span>
+                <span><strong>Aceitunas</strong><small>El toque salado</small></span>
+                <span class="ingredient-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="cut-ingredient" type="button" data-layer-focus="raisins" aria-pressed="false">
+                <span class="ingredient-swatch ingredient-swatch--raisins" aria-hidden="true"></span>
+                <span><strong>Pasas</strong><small>Un punto dulce</small></span>
+                <span class="ingredient-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="cut-ingredient" type="button" data-layer-focus="crumb" aria-pressed="false">
+                <span class="ingredient-swatch ingredient-swatch--crumb" aria-hidden="true"></span>
+                <span><strong>Masa</strong><small>La vuelta que lo abraza todo</small></span>
+                <span class="ingredient-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="cut-layer-detail" id="cut-layer-detail" aria-live="polite">
+              El jamón aporta el sabor intenso que se encuentra en cada vuelta del pan.
+            </p>
+            <a class="cut-back-link" href="#oficio">Así se prepara, paso a paso <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote" aria-label="Una tradición navideña para compartir">
+      <div class="container">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>La Navidad empieza en la cocina. La razón de hacerla está en quién se sienta contigo.</blockquote>
+        <cite>Una verdad que cabe en cada rebanada de diciembre</cite>
+        <span class="quote-scribble" aria-hidden="true">HECHO PA' COMPARTIR</span>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <p class="eyebrow">Dudas antes de la cena navideña</p>
+          <h2 id="faq-title">Unas respuestas antes del primer corte.</h2>
+          <p>¿Tienes otra pregunta? Escríbenos y con gusto conversamos sobre tu pedido.</p>
+        </div>
+        <div class="faq-list">
+          <article class="faq-item is-open">
+            <h3>
+              <button class="faq-question" type="button" id="faq-question-1" aria-expanded="true" aria-controls="faq-answer-1">
+                ¿Qué lleva el pan de jamón tradicional?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1">
+              <div><p>Una masa suave y ligeramente dulce, rellena con jamón, aceitunas y pasas. Cada ingrediente aporta su propio contraste sin quitarle protagonismo a los demás.</p></div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-question-2" aria-expanded="false" aria-controls="faq-answer-2">
+                ¿Cómo hago un encargo?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2">
+              <div><p>Completa el formulario con tu nombre, cantidad y fecha preferida. Se preparará un mensaje con esos datos para que puedas copiarlo y coordinar directamente.</p></div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-question-3" aria-expanded="false" aria-controls="faq-answer-3">
+                ¿Con cuánta anticipación lo pido?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3">
+              <div><p>Al ser una preparación artesanal, conviene consultar disponibilidad y coordinar la fecha con anticipación, especialmente para reuniones y celebraciones.</p></div>
+            </div>
+          </article>
+          <article class="faq-item">
+            <h3>
+              <button class="faq-question" type="button" id="faq-question-4" aria-expanded="false" aria-controls="faq-answer-4">
+                ¿Cómo se disfruta mejor?
+                <span class="faq-icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4">
+              <div><p>Déjalo reposar unos minutos después de calentarlo suavemente, córtalo en rebanadas y ponlo al centro de la mesa. Así se aprecian la miga tierna y las capas del relleno.</p></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <span class="holiday-section-star" aria-hidden="true">✦</span>
+      <div class="container closing-inner">
+        <p class="eyebrow">La Navidad ya tiene sitio en la mesa</p>
+        <h2 id="closing-title">Corre la voz.<br>La Navidad se comparte.</h2>
+        <p>
+          Comparte el clásico de siempre, hecho con el tiempo y el cariño que merece.
+          Cuéntanos cuándo quieres tenerlo en tu mesa.
+        </p>
+        <button class="button" type="button" data-open-order>
+          Preparar la cena
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 15.5c0-4.3 3.6-8 8-8s8 3.7 8 8v2H4v-2Z"/>
+                <path d="M8.2 11.6 7.4 14M12 10.4v3.1m3.8-1.9.8 2.4M3 20h18"/>
+              </svg>
+            </span>
+            <span class="brand-name">Nombre de marca<small>Pan de jamón artesanal</small></span>
+          </a>
+          <p>Tradición venezolana de diciembre, amasada con paciencia y hecha para compartir.</p>
+        </div>
+        <nav class="footer-links" aria-label="Enlaces del pie de página">
+          <a href="#historia">La vuelta</a>
+          <a href="#oficio">El taller</a>
+          <a href="#clasico">El clásico</a>
+          <a href="#galeria">La galería</a>
+          <a href="#corte">El corte</a>
+          <a href="#preguntas">Dudas</a>
+          <a href="#inicio">Volver arriba ↑</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="current-year"></span> Nombre de marca. Hecho con tradición.</p>
+        <p>Una receta con memoria, para una mesa compartida.</p>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="experience-rail" aria-label="Controles de la experiencia">
+    <button class="rail-button" type="button" data-share-page aria-label="Compartir esta página" title="Compartir">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="18" cy="5" r="2.5"></circle>
+        <circle cx="6" cy="12" r="2.5"></circle>
+        <circle cx="18" cy="19" r="2.5"></circle>
+        <path d="m8.2 10.8 7.5-4.5m-7.5 6.9 7.5 4.5"></path>
+      </svg>
+    </button>
+    <button class="rail-button" type="button" data-motion-toggle aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M8 5v14m8-14v14"></path>
+      </svg>
+    </button>
+    <button class="rail-button" type="button" data-replay-cinema aria-label="Volver a ver la intro" title="Volver a ver la intro">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4.5 11a7.5 7.5 0 1 1 1.8 5.2M4.5 5.5V11h5.5"></path>
+        <path d="m10 9 5 3-5 3V9Z"></path>
+      </svg>
+    </button>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-panel" role="document">
+      <button class="modal-close" type="button" aria-label="Cerrar formulario de encargo">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="m5 5 10 10M15 5 5 15"/>
+        </svg>
+      </button>
+      <p class="eyebrow">Un lugar en tu mesa</p>
+      <h2 id="modal-title">Cuéntanos qué necesitas.</h2>
+      <p class="modal-intro">
+        Completa estos datos y prepararemos una solicitud para copiar.
+        El pedido se confirma al coordinar directamente.
+      </p>
+      <form class="order-form" id="order-form">
+        <div class="field">
+          <label for="customer-name">Tu nombre</label>
+          <input id="customer-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="70" required>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="order-quantity">Cantidad de panes</label>
+            <select id="order-quantity" name="quantity" required>
+              <option value="1">1 pan</option>
+              <option value="2">2 panes</option>
+              <option value="3">3 panes</option>
+              <option value="4">4 panes</option>
+              <option value="5">5 panes</option>
+              <option value="6">6 panes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pickup-date">Fecha preferida</label>
+            <input id="pickup-date" name="date" type="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="customer-contact">Teléfono o medio de contacto</label>
+          <input id="customer-contact" name="contact" type="text" autocomplete="tel" maxlength="80" required>
+        </div>
+        <p class="form-note">Este formulario no envía ni guarda tus datos. Solo arma el texto de tu solicitud.</p>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        <button class="button" type="submit">
+          Copiar solicitud
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="7" y="6" width="9" height="11" rx="1" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M12 6V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h2" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript">La página se puede recorrer sin JavaScript. Para preparar una solicitud de encargo, activa JavaScript en tu navegador.</p>
+  </noscript>
+
+  <script>
+    (() => {
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      const modal = document.querySelector("#order-modal");
+      const modalPanel = document.querySelector(".modal-panel");
+      const closeButton = document.querySelector(".modal-close");
+      const orderForm = document.querySelector("#order-form");
+      const formMessage = document.querySelector("#form-message");
+      const dateInput = document.querySelector("#pickup-date");
+      let lastFocusedElement = null;
+
+      document.querySelector("#current-year").textContent = String(new Date().getFullYear());
+
+      const today = new Date();
+      const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
+        .toISOString()
+        .slice(0, 10);
+      dateInput.min = localToday;
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        menuToggle.setAttribute("aria-expanded", String(!isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Abrir menú" : "Cerrar menú");
+        navLinks.classList.toggle("is-open", !isOpen);
+      });
+
+      navLinks.addEventListener("click", (event) => {
+        if (event.target.closest("a")) {
+          navLinks.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.setAttribute("aria-label", "Abrir menú");
+        }
+      });
+
+      const openModal = (trigger) => {
+        lastFocusedElement = trigger || document.activeElement;
+        navLinks.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menú");
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("is-locked");
+        formMessage.textContent = "";
+        window.setTimeout(() => {
+          document.querySelector("#customer-name").focus();
+        }, 30);
+      };
+
+      const closeModal = () => {
+        if (!modal.classList.contains("is-open")) {
+          return;
+        }
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("is-locked");
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+          lastFocusedElement.focus();
+        }
+      };
+
+      document.querySelectorAll("[data-open-order]").forEach((button) => {
+        button.addEventListener("click", () => openModal(button));
+      });
+
+      closeButton.addEventListener("click", closeModal);
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeModal();
+        }
+
+        if (event.key === "Tab" && modal.classList.contains("is-open")) {
+          const focusable = modalPanel.querySelectorAll(
+            'button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+          );
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+
+      document.querySelectorAll(".faq-question").forEach((question) => {
+        question.addEventListener("click", () => {
+          const item = question.closest(".faq-item");
+          const shouldOpen = question.getAttribute("aria-expanded") !== "true";
+          question.setAttribute("aria-expanded", String(shouldOpen));
+          item.classList.toggle("is-open", shouldOpen);
+        });
+      });
+
+      const formatDate = (dateValue) => {
+        const [year, month, day] = dateValue.split("-").map(Number);
+        return new Intl.DateTimeFormat("es", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(new Date(year, month - 1, day));
+      };
+
+      orderForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        formMessage.textContent = "";
+
+        if (!orderForm.reportValidity()) {
+          return;
+        }
+
+        const formData = new FormData(orderForm);
+        const name = String(formData.get("name")).trim();
+        const quantity = Number(formData.get("quantity"));
+        const date = String(formData.get("date"));
+        const contact = String(formData.get("contact")).trim();
+
+        if (name.length < 2 || !Number.isInteger(quantity) || quantity < 1 || !date || !contact) {
+          formMessage.textContent = "Revisa los datos antes de preparar tu solicitud.";
+          return;
+        }
+
+        const request = [
+          "Hola, quiero consultar disponibilidad para un encargo de Nombre de marca.",
+          `Nombre: ${name}`,
+          `Cantidad: ${quantity} ${quantity === 1 ? "pan" : "panes"}`,
+          `Fecha preferida: ${formatDate(date)}`,
+          `Contacto: ${contact}`
+        ].join("\n");
+
+        try {
+          await navigator.clipboard.writeText(request);
+          formMessage.textContent = "Solicitud copiada. Ya puedes pegarla en tu mensaje para coordinar el pedido.";
+        } catch (error) {
+          const temporaryField = document.createElement("textarea");
+          temporaryField.value = request;
+          temporaryField.setAttribute("readonly", "");
+          temporaryField.style.position = "fixed";
+          temporaryField.style.opacity = "0";
+          document.body.append(temporaryField);
+          temporaryField.select();
+          const copied = document.execCommand("copy");
+          temporaryField.remove();
+
+          if (copied) {
+            formMessage.textContent = "Solicitud copiada. Ya puedes pegarla en tu mensaje para coordinar el pedido.";
+          } else {
+            formMessage.textContent = "No se pudo copiar. Selecciona y copia manualmente los datos del formulario.";
+            console.error("No se pudo copiar la solicitud del encargo.", error);
+          }
+        }
+      });
+    })();
+  </script>
+  <script>
+    (() => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const progressFill = document.querySelector("#page-progress");
+      const heroVisual = document.querySelector(".hero-visual");
+      const cinema = document.querySelector("#cinema");
+      const cinemaEnter = document.querySelector("#cinema-enter");
+      const cinemaCounter = document.querySelector("#cinema-counter");
+      const heroTitle = document.querySelector("#hero-title");
+      const toast = document.querySelector("#toast");
+      let cinemaTimer = 0;
+      let counterTimer = 0;
+      let cinemaDeadline = 0;
+      let toastTimer = 0;
+      let ritualTimer = 0;
+      let ritualIndex = -1;
+      let toastQueue = Promise.resolve();
+
+      document.documentElement.classList.add("has-js");
+
+      const revealTargets = document.querySelectorAll(
+        ".section-heading, .story-image-wrap, .story-copy, .value, .craft-step, " +
+        ".ingredient-band, .ritual-controls, .gathering-copy, .share-card, .gallery-card, " +
+        ".cut-demo, .cut-copy, " +
+        ".product-card, .quote blockquote, .faq-grid, .closing-inner"
+      );
+
+      revealTargets.forEach((element, index) => {
+        element.setAttribute("data-reveal", "");
+        element.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
+      });
+
+      if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+        revealTargets.forEach((element) => element.classList.add("is-revealed"));
+      } else {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.12,
+          rootMargin: "0px 0px -35px 0px"
+        });
+
+        revealTargets.forEach((element) => revealObserver.observe(element));
+      }
+
+      const updateScrollProgress = () => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollRatio = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+        progressFill.style.width = `${Math.max(0, Math.min(scrollRatio, 1)) * 100}%`;
+      };
+
+      let scrollFrame = 0;
+      window.addEventListener("scroll", () => {
+        if (scrollFrame) {
+          return;
+        }
+
+        scrollFrame = window.requestAnimationFrame(() => {
+          updateScrollProgress();
+          scrollFrame = 0;
+        });
+      }, { passive: true });
+
+      window.addEventListener("resize", updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      const navSectionLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+      const navSections = navSectionLinks
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      if ("IntersectionObserver" in window) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              return;
+            }
+
+            const activeHash = `#${entry.target.id}`;
+            navSectionLinks.forEach((link) => {
+              if (link.getAttribute("href") === activeHash) {
+                link.setAttribute("aria-current", "location");
+              } else {
+                link.removeAttribute("aria-current");
+              }
+            });
+          });
+        }, {
+          rootMargin: "-30% 0px -60% 0px"
+        });
+
+        navSections.forEach((section) => sectionObserver.observe(section));
+      }
+
+      const finishCinema = (restoreFocus = true) => {
+        if (!cinema.classList.contains("is-playing")) {
+          return;
+        }
+
+        window.clearTimeout(cinemaTimer);
+        window.clearTimeout(counterTimer);
+        cinema.classList.remove("is-playing");
+        cinema.setAttribute("aria-hidden", "true");
+        cinema.removeAttribute("role");
+        cinema.removeAttribute("aria-modal");
+        cinemaEnter.setAttribute("tabindex", "-1");
+        cinemaCounter.textContent = "00:00";
+        document.body.classList.remove("is-locked");
+
+        if (restoreFocus) {
+          heroTitle.focus({ preventScroll: true });
+        }
+      };
+
+      const startCinema = (shouldFocus = true) => {
+        if (reducedMotion.matches) {
+          return;
+        }
+
+        window.clearTimeout(cinemaTimer);
+        window.clearTimeout(counterTimer);
+        cinema.classList.remove("is-playing");
+        void cinema.offsetWidth;
+        cinema.setAttribute("aria-hidden", "false");
+        cinema.setAttribute("role", "dialog");
+        cinema.setAttribute("aria-modal", "true");
+        cinemaEnter.setAttribute("tabindex", "0");
+        cinema.classList.add("is-playing");
+        document.body.classList.add("is-locked");
+
+        if (shouldFocus) {
+          cinemaEnter.focus({ preventScroll: true });
+        }
+
+        cinemaDeadline = Date.now() + 3000;
+        cinemaTimer = window.setTimeout(() => finishCinema(true), 3000);
+        refreshCinemaCounter();
+      };
+
+      const refreshCinemaCounter = () => {
+        const secondsRemaining = Math.max(0, Math.ceil((cinemaDeadline - Date.now()) / 1000));
+        cinemaCounter.textContent = `00:0${secondsRemaining}`;
+
+        if (cinema.classList.contains("is-playing")) {
+          counterTimer = window.setTimeout(refreshCinemaCounter, 150);
+        }
+      };
+
+      cinemaEnter.addEventListener("click", () => finishCinema(true));
+      document.querySelector("[data-replay-cinema]").addEventListener("click", () => {
+        startCinema(true);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (!cinema.classList.contains("is-playing")) {
+          return;
+        }
+
+        if (event.key === "Escape") {
+          event.preventDefault();
+          finishCinema(true);
+          return;
+        }
+
+        if (event.key === "Tab") {
+          event.preventDefault();
+          cinemaEnter.focus();
+        }
+      });
+
+      window.setTimeout(() => startCinema(true), 180);
+
+      const motionToggle = document.querySelector("[data-motion-toggle]");
+      if (reducedMotion.matches) {
+        document.body.classList.add("low-stim");
+        motionToggle.disabled = true;
+        motionToggle.setAttribute("aria-label", "Movimiento reducido según la preferencia del dispositivo");
+        motionToggle.setAttribute("title", "Movimiento reducido según la preferencia del dispositivo");
+      }
+
+      motionToggle.addEventListener("click", () => {
+        const shouldPause = !document.body.classList.contains("motion-paused");
+        document.body.classList.toggle("motion-paused", shouldPause);
+        motionToggle.setAttribute("aria-pressed", String(shouldPause));
+        motionToggle.setAttribute(
+          "aria-label",
+          shouldPause ? "Reactivar animaciones" : "Pausar animaciones"
+        );
+        motionToggle.setAttribute(
+          "title",
+          shouldPause ? "Reactivar animaciones" : "Pausar animaciones"
+        );
+        announce(shouldPause ? "Animaciones en pausa." : "Animaciones reactivadas.");
+      });
+
+      if (heroVisual && !reducedMotion.matches) {
+        heroVisual.addEventListener("pointermove", (event) => {
+          if (event.pointerType === "touch") {
+            return;
+          }
+
+          const bounds = heroVisual.getBoundingClientRect();
+          const positionX = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const positionY = (event.clientY - bounds.top) / bounds.height - 0.5;
+          const image = heroVisual.querySelector(".hero-photo img");
+
+          image.style.setProperty("--photo-x", `${positionX * -12}px`);
+          image.style.setProperty("--photo-y", `${positionY * -12}px`);
+        });
+
+        heroVisual.addEventListener("pointerleave", () => {
+          const image = heroVisual.querySelector(".hero-photo img");
+          image.style.setProperty("--photo-x", "0px");
+          image.style.setProperty("--photo-y", "0px");
+        });
+      }
+
+      const ritualSteps = Array.from(document.querySelectorAll("[data-ritual-step]"));
+      const ritualStatus = document.querySelector("#ritual-status");
+      const ritualPlay = document.querySelector("#ritual-play");
+      const ritualProgress = Array.from(document.querySelectorAll("[data-ritual-progress]"));
+      const ritualMessages = [
+        "Paso 1 de 4: manos a la masa, sin apuro.",
+        "Paso 2 de 4: el reposo también es parte de la receta.",
+        "Paso 3 de 4: relleno parejo para que alcance el sabor.",
+        "Paso 4 de 4: el horno dora y la reunión ya se siente cerca."
+      ];
+
+      const selectRitualStep = (index) => {
+        ritualIndex = index;
+        ritualSteps.forEach((button, buttonIndex) => {
+          const isSelected = buttonIndex === index;
+          const step = button.closest(".craft-step");
+          button.setAttribute("aria-pressed", String(isSelected));
+          step.classList.toggle("is-active", isSelected);
+          step.setAttribute("aria-current", isSelected ? "step" : "false");
+        });
+        ritualProgress.forEach((segment, segmentIndex) => {
+          segment.classList.toggle("is-complete", segmentIndex <= index);
+        });
+        ritualStatus.textContent = ritualMessages[index];
+      };
+
+      const stopRitual = () => {
+        window.clearInterval(ritualTimer);
+        ritualTimer = 0;
+        ritualPlay.setAttribute("aria-pressed", "false");
+        ritualPlay.innerHTML = 'Recorrer el proceso <span aria-hidden="true">↗</span>';
+      };
+
+      ritualSteps.forEach((button) => {
+        button.addEventListener("click", () => {
+          stopRitual();
+          selectRitualStep(Number(button.dataset.ritualStep));
+        });
+      });
+
+      ritualPlay.addEventListener("click", () => {
+        if (ritualTimer) {
+          stopRitual();
+          ritualStatus.textContent = "Recorrido en pausa. Elige un paso para continuar.";
+          return;
+        }
+
+        ritualPlay.setAttribute("aria-pressed", "true");
+        ritualPlay.textContent = "Pausar recorrido";
+        let nextStep = 0;
+        selectRitualStep(nextStep);
+
+        ritualTimer = window.setInterval(() => {
+          nextStep += 1;
+          if (nextStep >= ritualSteps.length) {
+            stopRitual();
+            ritualStatus.textContent = "Listo: masa, reposo, relleno y horno. Ahora sí, que ruede el pan.";
+            return;
+          }
+
+          selectRitualStep(nextStep);
+        }, reducedMotion.matches ? 1000 : 1850);
+      });
+
+      const guestCount = document.querySelector("#guest-count");
+      const guestRange = document.querySelector("#guest-range");
+      const guestResult = document.querySelector("#guest-result");
+      const loafLabel = document.querySelector("#loaf-label");
+      const guestCopy = document.querySelector("#guest-copy");
+      const sliceTrack = document.querySelector("#slice-track");
+      const minimumGuests = Number(guestCount.min);
+      const maximumGuests = Number(guestCount.max);
+
+      const renderSliceCount = (guestTotal, sliceTotal) => {
+        const slices = document.createDocumentFragment();
+
+        for (let index = 0; index < sliceTotal; index += 1) {
+          const slice = document.createElement("span");
+          slice.setAttribute("aria-hidden", "true");
+          if (index >= guestTotal) {
+            slice.classList.add("is-extra");
+          }
+          slices.append(slice);
+        }
+
+        sliceTrack.replaceChildren(slices);
+      };
+
+      const updateGuestEstimate = (value) => {
+        const parsedValue = Number.parseInt(value, 10);
+        const safeGuestCount = Number.isFinite(parsedValue)
+          ? Math.min(maximumGuests, Math.max(minimumGuests, parsedValue))
+          : minimumGuests;
+        const loafCount = Math.ceil(safeGuestCount / 8);
+        const approximateSlices = loafCount * 8;
+
+        guestCount.value = String(safeGuestCount);
+        guestRange.value = String(safeGuestCount);
+        guestResult.textContent = String(loafCount);
+        loafLabel.textContent = loafCount === 1 ? "PAN" : "PANES";
+        guestCopy.textContent = loafCount === 1
+          ? `Un pan para una mesa de ${safeGuestCount}.`
+          : `${loafCount} panes para una mesa de ${safeGuestCount}.`;
+        renderSliceCount(safeGuestCount, approximateSlices);
+      };
+
+      guestCount.addEventListener("input", () => updateGuestEstimate(guestCount.value));
+      guestCount.addEventListener("change", () => updateGuestEstimate(guestCount.value));
+      guestRange.addEventListener("input", () => updateGuestEstimate(guestRange.value));
+      document.querySelector("#guest-minus").addEventListener("click", () => {
+        updateGuestEstimate(Number(guestCount.value) - 1);
+      });
+      document.querySelector("#guest-plus").addEventListener("click", () => {
+        updateGuestEstimate(Number(guestCount.value) + 1);
+      });
+      updateGuestEstimate(guestCount.value);
+
+      const cutScene = document.querySelector("#cut-scene");
+      const cutSlider = document.querySelector("#cut-slider");
+      const cutOutput = document.querySelector("#cut-output");
+      const cutLayerDetail = document.querySelector("#cut-layer-detail");
+      const cutIngredientButtons = Array.from(document.querySelectorAll("[data-layer-focus]"));
+      const ingredientDescriptions = {
+        ham: "El jamón aporta el sabor intenso que se encuentra en cada vuelta del pan.",
+        olives: "Las aceitunas suman un toque salado y un contraste que despierta la miga.",
+        raisins: "Las pasas ponen pequeños puntos dulces entre las capas del relleno.",
+        crumb: "La masa tierna abraza el relleno y se dora por fuera en el horno."
+      };
+      let lastCutMessage = "";
+
+      const updateCutStage = (rawValue) => {
+        const progress = Math.min(100, Math.max(0, Number(rawValue) || 0));
+        const normalizedProgress = progress / 100;
+        const sliceOffset = (1 - normalizedProgress) * 220;
+        const loafClip = normalizedProgress * 24;
+        const knifePosition = 13 + normalizedProgress * 70;
+        const knifeOpacity = progress >= 8 && progress <= 78 ? 1 : 0;
+        let message = "Pan entero: desliza para empezar el primer corte.";
+
+        if (progress > 8 && progress < 38) {
+          message = "La cuchilla empieza a abrir el pan.";
+        } else if (progress >= 38 && progress < 75) {
+          message = "Ya aparecen las capas del relleno.";
+        } else if (progress >= 75) {
+          message = "¡Corte listo! Mira todas las capas.";
+        }
+
+        cutScene.style.setProperty("--slice-offset", `${sliceOffset}px`);
+        cutScene.style.setProperty("--loaf-clip", `${loafClip}%`);
+        cutScene.style.setProperty("--knife-position", `${knifePosition}%`);
+        cutScene.style.setProperty("--knife-opacity", String(knifeOpacity));
+        cutSlider.setAttribute("aria-valuetext", message);
+
+        if (message !== lastCutMessage) {
+          cutOutput.textContent = message;
+          lastCutMessage = message;
+        }
+      };
+
+      cutSlider.addEventListener("input", () => updateCutStage(cutSlider.value));
+      updateCutStage(cutSlider.value);
+
+      cutIngredientButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const selectedIngredient = button.dataset.layerFocus;
+          cutScene.dataset.activeLayer = selectedIngredient;
+          cutIngredientButtons.forEach((ingredientButton) => {
+            const isSelected = ingredientButton === button;
+            ingredientButton.classList.toggle("is-active", isSelected);
+            ingredientButton.setAttribute("aria-pressed", String(isSelected));
+          });
+          cutLayerDetail.textContent = ingredientDescriptions[selectedIngredient];
+        });
+      });
+
+      const announce = (message) => {
+        toastQueue = toastQueue.then(() => new Promise((resolve) => {
+          window.clearTimeout(toastTimer);
+          toast.textContent = message;
+          toast.classList.add("is-visible");
+          toastTimer = window.setTimeout(() => {
+            toast.classList.remove("is-visible");
+            resolve();
+          }, 2600);
+        }));
+      };
+
+      const copyText = async (value) => {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+          return;
+        }
+
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = value;
+        temporaryInput.setAttribute("readonly", "");
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+        document.body.append(temporaryInput);
+        temporaryInput.select();
+        const copied = document.execCommand("copy");
+        temporaryInput.remove();
+
+        if (!copied) {
+          throw new Error("El navegador no permitió copiar el enlace.");
+        }
+      };
+
+      document.querySelector("[data-share-page]").addEventListener("click", async () => {
+        const shareData = {
+          title: document.title,
+          text: "Pan de jamón venezolano hecho para reunir a la gente.",
+          url: window.location.href
+        };
+
+        if (navigator.share) {
+          try {
+            await navigator.share(shareData);
+            announce("¡Listo! Comparte la mesa.");
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") {
+              return;
+            }
+          }
+        }
+
+        try {
+          await copyText(shareData.url);
+          announce("Enlace copiado. Pásalo al grupo.");
+        } catch (error) {
+          console.error("No se pudo compartir ni copiar el enlace.", error);
+          announce("No se pudo copiar. Copia el enlace desde la barra del navegador.");
+        }
+      });
+
+      updateScrollProgress();
+    })();
+  </script>
+</body>
+</html>
